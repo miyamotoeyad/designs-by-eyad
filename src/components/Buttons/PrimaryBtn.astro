@@ -1,38 +1,86 @@
 ---
-import { RiBehanceFill } from "@remixicon/react";
+import { RiArrowRightLine, RiBehanceFill } from "@remixicon/react";
+
+type Variant = "primary" | "secondary" | "ghost" | "danger";
 
 interface Props {
   link: string;
   text: string;
   target?: boolean;
-  className?: string;
+  class?: string;
   icon?: any;
+  variant?: Variant;
 }
 
 const {
   link,
   text,
   target = false,
-  className = "",
+  class: className = "",
   icon: CustomIcon,
-} = Astro.props;
+  variant = "primary",
+}: Props = Astro.props;
+
 const isBehance = text.toLowerCase().includes("behance");
+
+// ── Variant token maps ──────────────────────────────────────────
+const variantStyles: Record<
+  Variant,
+  {
+    base: string; // button bg + text
+    icon: string; // icon circle bg + text
+  }
+> = {
+  primary: {
+    base: "bg-black text-white hover:bg-neutral-900",
+    icon: "bg-primary text-black",
+  },
+  secondary: {
+    base: "bg-primary text-black hover:bg-yellow-300",
+    icon: "bg-black text-primary",
+  },
+  ghost: {
+    base: "bg-transparent text-white border border-white/15 hover:border-primary/50 hover:text-primary",
+    icon: "bg-white/10 text-white group-hover:bg-primary group-hover:text-black",
+  },
+  danger: {
+    base: "bg-red-600 text-white hover:bg-red-500",
+    icon: "bg-white text-red-600",
+  },
+};
+
+const { base, icon: iconStyle } = variantStyles[variant];
 ---
 
 <a
   href={link}
   target={target ? "_blank" : "_self"}
+  rel={target ? "noopener noreferrer" : undefined}
   class:list={[
-    "inline-flex w-fit items-center justify-center gap-3 px-10 py-4 bg-neutral-950 text-white border-2 border-primary rounded-full font-bold uppercase tracking-widest text-[12px] hover:bg-primary hover:text-black transition-all duration-300 group",
+    // shared structure
+    "group shrink-0 inline-flex items-center gap-4",
+    "px-8 py-4 rounded-full",
+    "font-black text-[11px] uppercase tracking-[0.18em]",
+    "active:scale-[0.98] transition-all duration-200 w-fit",
+    // variant
+    base,
+    // caller override
     className,
   ]}
 >
-  {
-    CustomIcon ? (
-      <CustomIcon className="w-4 h-4" />
-    ) : isBehance ? (
-      <RiBehanceFill className="w-4 h-4" />
-    ) : null
-  }
+  {CustomIcon && <CustomIcon className="w-4 h-4 shrink-0" />}
+  {!CustomIcon && isBehance && <RiBehanceFill className="w-4 h-4 shrink-0" />}
+
   {text}
+
+  <span
+    class:list={[
+      "w-8 h-8 p-1 rounded-full shrink-0",
+      "flex items-center justify-center",
+      "group-hover:translate-x-1 transition-transform duration-200",
+      iconStyle,
+    ]}
+  >
+    <RiArrowRightLine />
+  </span>
 </a>

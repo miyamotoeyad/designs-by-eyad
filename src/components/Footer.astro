@@ -58,23 +58,8 @@ const year = new Date().getFullYear();
     </div>
 
     <!-- CTA -->
-    <a
-      href="/contact"
-      class="group shrink-0 inline-flex items-center gap-4
-               px-8 py-5 rounded-full
-               bg-black text-white font-black text-[11px]
-               uppercase tracking-[0.18em]
-               hover:bg-neutral-900 active:scale-[0.98]
-               transition-all duration-200"
-    >
-      {t("Footer.Header.contact")}
-      <span
-        class="w-8 h-8 p-1 rounded-full text-background bg-primary flex items-center justify-center
-                     group-hover:translate-x-1 transition-transform duration-200"
-      >
-        <RiArrowRightLine />
-      </span>
-    </a>
+
+    <PrimaryBtn link="/contact" text={t("Footer.Header.contact")} target={false} />
   </div>
 </section>
 
