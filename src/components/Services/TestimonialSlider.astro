@@ -143,10 +143,54 @@ const total = testimonials.length;
 
   if (!root) throw new Error("Carousel root not found");
 
+  const autoplay = Autoplay({
+    delay: 6000,
+    stopOnInteraction: false,
+  });
+
   const embla = EmblaCarousel(
     root,
     { loop: true, startIndex: 0 },
-    [Autoplay({ delay: 6000, stopOnInteraction: false })]
+    [autoplay]
+  );
+
+  let isVisible = false;
+  let isPageVisible = !document.hidden;
+
+  const syncAutoplay = () => {
+    if (isVisible && isPageVisible) {
+      autoplay.play();
+    } else {
+      autoplay.stop();
+    }
+  };
+
+  const carouselObserver = new IntersectionObserver(
+    ([entry]) => {
+      isVisible = entry.isIntersecting;
+      syncAutoplay();
+    },
+    { rootMargin: "200px" },
+  );
+
+  carouselObserver.observe(root);
+
+  const handleVisibilityChange = () => {
+    isPageVisible = !document.hidden;
+    syncAutoplay();
+  };
+
+  document.addEventListener("visibilitychange", handleVisibilityChange);
+
+  document.addEventListener(
+    "astro:before-swap",
+    () => {
+      carouselObserver.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      autoplay.stop();
+      embla.destroy();
+    },
+    { once: true },
   );
 
   function updateUI(index: number) {

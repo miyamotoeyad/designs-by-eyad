@@ -1,7 +1,7 @@
 ---
 import { RiCheckLine } from "@remixicon/react";
 import PrimaryBtn from "@/components/Buttons/PrimaryBtn.astro";
-import { plans } from "@/lib/Prices";
+import { Artworksplans } from "@/lib/Prices";
 import { useTranslations } from "@/utils/i18n";
 
 interface Props {
@@ -46,7 +46,7 @@ const t = useTranslations(locale);
     }
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
       {
-        plans.map(
+        Artworksplans.map(
           (
             plan: {
               title: string;
@@ -115,11 +115,11 @@ const t = useTranslations(locale);
                     target={false}
                     link="/contact"
                     text={t("ArtworkPrice.CTA")}
-                    className={
+                    className={`${
                       isHighlighted
                         ? "w-full"
                         : "w-full opacity-80 hover:opacity-100"
-                    }
+                    }`}
                   />
                 </div>
               </div>

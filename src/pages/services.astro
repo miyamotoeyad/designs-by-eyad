@@ -4,6 +4,7 @@ import BrandFields from "@/components/Client/BrandFields.astro";
 import Layout from "@/layouts/Layout.astro";
 import { useTranslations } from "@/utils/i18n";
 import ToolsTabs from "@/components/Services/ToolsTabs.astro";
+import PricingSection from "@/components/Pricing/PricingSection.astro";
 
 const t = useTranslations(Astro.currentLocale);
 ---
@@ -26,8 +27,7 @@ const t = useTranslations(Astro.currentLocale);
 
       <!-- Split-stroke headline — the signature element -->
       <h1
-        class="font-bebas uppercase leading-[0.88] tracking-[-0.01em] mb-16"
-        style="font-size: clamp(72px, 12vw, 160px);"
+        class="heading-1 mb-16"
       >
         <!-- "Crafting" — solid white -->
         <span class="block text-white">Crafting</span>
@@ -110,10 +110,12 @@ const t = useTranslations(Astro.currentLocale);
          § 4  TOOLS & STACK
     ══════════════════════════════════════════ -->
     <section
-      class="max-w-7xl mx-auto px-6 py-28 border-t border-white/5 bg-neutral-900/20"
+      class="max-w-7xl mx-auto px-6 py-28 border-t border-white/5"
     >
       <ToolsTabs />
     </section>
+
+    <PricingSection />
   </main>
 </Layout>
 

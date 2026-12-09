@@ -1,0 +1,914 @@
+---
+import { cn } from "@/lib/utils";
+import PrimaryBtn from "../Buttons/PrimaryBtn.astro";
+import { baseInput } from "@/styles/baseInput";
+import { AstroidIcon, Check, CopyIcon } from "lucide-react";
+import { RiNextjsLine } from "@remixicon/react";
+
+import {
+  socialPrices,
+  socialPackages,
+  brandingPrices,
+  additionalServices,
+  astroPrices,
+  brandingPackages,
+  businessPackages,
+  nextPrices,
+} from "@/lib/Prices";
+
+const numberFormatter = new Intl.NumberFormat("en-US");
+
+const formatNumber = (value: number) => numberFormatter.format(value);
+
+const formatPrice = (min: number, max?: number) =>
+  max ? `${formatNumber(min)}–${formatNumber(max)}` : formatNumber(min);
+
+const policies = [
+  "50% deposit before starting work, unless another agreed milestone schedule applies.",
+  "Two revision rounds are included.",
+  "Major concept changes are quoted separately.",
+  "Open source files are provided according to the project agreement.",
+  "Rush delivery may incur a 25–50% additional fee.",
+  "Website hosting, domains, and third-party subscriptions are not automatically included.",
+  "Website projects include a 30-day post-delivery bug-fix period.",
+  "Final deliverables are handed over after full payment.",
+];
+
+const quoteOptions = [
+  ...socialPrices.map((x) => ({ ...x, category: "Social Media" })),
+  ...socialPackages.map((x) => ({
+    name: `${x.name} Package`,
+    min: x.price,
+    category: "Social Media",
+  })),
+  ...brandingPrices.map((x) => ({ ...x, category: "Branding" })),
+  ...brandingPackages.map((x) => ({
+    name: x.name,
+    min: x.price,
+    category: "Branding",
+  })),
+  ...astroPrices.map((x) => ({ ...x, category: "Astro Development" })),
+  ...nextPrices.map((x) => ({ ...x, category: "Next.js Development" })),
+  ...additionalServices.map((x) => ({ ...x, category: "Additional Services" })),
+  ...businessPackages.map((x) => ({
+    name: x.name,
+    min: x.price,
+    category: "Business Packages",
+  })),
+];
+---
+
+<section
+  id="pricing"
+  data-quote-options={JSON.stringify(
+    quoteOptions.map(({ name, min, category }) => ({ name, min, category })),
+  )}
+  class="overflow-clip bg-dark text-white [--accent:var(--color-primary)] [--border:var(--color-border)] [--muted:var(--color-neutral-400)]"
+>
+  <div class="mx-auto w-full max-w-7xl px-6">
+    <!-- HERO -->
+    <header class="animate-[fade-up_.8s_ease_both] pb-16 pt-24 sm:pb-20 sm:pt-36">
+      <h1 class="heading-1 mt-8">
+        Creative Solutions.
+        <br />
+        <span class="text-(--accent)">Transparent Pricing.</span>
+      </h1>
+
+      <p class="mt-7 max-w-2xl text-base leading-8 text-(--muted)">
+        From distinctive brand identities to creative social media designs and
+        modern web experiences, discover the right solution for your business.
+      </p>
+
+      <div class="mt-16 grid grid-cols-1 border-y border-(--border) sm:grid-cols-3">
+        {[
+          { number: "01", label: "Social Media Design", href: "#social" },
+          {
+            number: "02",
+            label: "Branding & Visual Identity",
+            href: "#branding",
+          },
+          { number: "03", label: "Web Development", href: "#web" },
+        ].map((item) => (
+          <a
+            href={item.href}
+            class="group flex items-center gap-4 border-b border-(--border) px-4 py-6 text-sm font-semibold transition-colors hover:text-(--accent) sm:border-b-0 sm:border-e sm:last:border-e-0"
+          >
+            <span class="text-xs text-(--accent)">{item.number}</span>
+            {item.label}
+            <span class="ms-auto text-(--muted) transition-transform group-hover:-translate-y-1 group-hover:translate-x-1">
+              ↗
+            </span>
+          </a>
+        ))}
+      </div>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav
+      aria-label="Pricing categories"
+      class="sticky top-24 z-20 flex gap-1 overflow-x-auto rounded-2xl border border-(--border) bg-neutral-900/95 p-1.5 backdrop-blur-xl"
+    >
+      {[
+        { label: "Social Media", href: "#social" },
+        { label: "Branding", href: "#branding" },
+        { label: "Web Development", href: "#web" },
+        { label: "Business Packages", href: "#business-packages" },
+      ].map((item) => (
+        <a
+          href={item.href}
+          class="nav-link shrink-0 rounded-lg px-4 py-3 text-xs font-semibold text-(--muted) transition-colors hover:bg-(--accent) hover:text-black"
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- SOCIAL MEDIA -->
+    <section id="social" class="scroll-mt-24 border-b border-(--border) py-24">
+      <div class="mb-12">
+        <span class="text-[11px] font-bold tracking-[.13em] text-(--accent)">
+          01 / SOCIAL MEDIA
+        </span>
+        <h2 class="heading-2 mt-5">
+          Designs that <span class="text-(--accent)">get noticed.</span>
+        </h2>
+        <p class="mt-4 max-w-xl text-sm leading-7 text-(--muted)">
+          Creative visuals that make your brand stand out across every platform.
+        </p>
+      </div>
+
+      <div class="grid items-start gap-6 lg:grid-cols-[1fr_1.2fr]">
+        <!-- Individual prices -->
+        <div
+          class="glass-card p-6 sm:p-8 md:p-10"
+        >
+          <div class="mb-6 flex items-center justify-between gap-3">
+            <h3 class="text-lg font-bold">Individual Designs</h3>
+            <span class="text-[9px] font-bold tracking-widest text-(--muted)">
+              PER DESIGN
+            </span>
+          </div>
+
+          {socialPrices.map((item) => (
+            <div class="flex min-h-16 items-center gap-3 border-b border-(--border) py-3 last:border-0">
+              <span class="min-w-0 flex-1 text-xs leading-6 text-white/70">
+                {item.name}
+              </span>
+              <strong class="shrink-0 text-xs text-(--accent)">
+                {formatPrice(item.min, item.max)}
+                <small class="text-[10px] font-normal text-(--muted)">
+                  {" "}
+                  EGP
+                </small>
+              </strong>
+              <button
+                type="button"
+                class="copy-price flex items-center gap-3 rounded p-1 text-sm text-(--muted) transition-colors hover:text-(--accent)"
+                data-copy={`${formatPrice(item.min, item.max)} EGP`}
+                aria-label={`Copy ${item.name} price`}
+              >
+                <CopyIcon size={16} />
+              </button>
+            </div>
+          ))}
+        </div>
+
+        <!-- Monthly packages -->
+        <div
+          class="glass-card p-6 sm:p-8 md:p-10"
+        >
+          <div class="mb-6 flex items-center justify-between gap-3">
+            <h3 class="text-lg font-bold">Monthly Packages</h3>
+            <span class="text-[9px] font-bold tracking-widest text-(--muted)">
+              MONTHLY
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {socialPackages.map((pkg) => (
+              <article
+                class:list={[
+                  "relative rounded-2xl border bg-neutral-900/70 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40",
+                  pkg.popular ? "border-(--accent)" : "border-(--border)",
+                ]}
+              >
+                {pkg.popular && (
+                  <span class="mb-3 inline-block rounded bg-(--accent) px-2 py-1 text-[9px] font-extrabold tracking-wider text-black">
+                    POPULAR
+                  </span>
+                )}
+                <h4 class="text-base font-bold">{pkg.name}</h4>
+                <div class="my-4 text-2xl font-extrabold tracking-tight text-(--accent)">
+                  {formatPrice(pkg.price)}
+                  <small class="text-[10px] font-normal text-(--muted)">
+                    {" "}
+                    EGP
+                  </small>
+                </div>
+                <p class="text-xs text-(--muted)">{pkg.features[0]}</p>
+                <button
+                  type="button"
+                  class="copy-price flex items-center gap-3 mt-5 text-xs text-(--muted) transition-colors hover:text-(--accent)"
+                  data-copy={`${pkg.price.toLocaleString("en-US")} EGP`}
+                >
+                  <CopyIcon size={16} /> Copy price
+                </button>
+              </article>
+            ))}
+          </div>
+
+          <p class="mt-5 text-xs leading-6 text-(--muted)">
+            Monthly packages are for one brand and include two revision rounds.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BRANDING -->
+    <section
+      id="branding"
+      class="scroll-mt-24 border-b border-(--border) py-24"
+    >
+      <div class="mb-12">
+        <span class="text-[11px] font-bold tracking-[.13em] text-(--accent)">
+          02 / BRANDING
+        </span>
+        <h2 class="heading-2 mt-5">
+          Build a brand <span class="text-(--accent)">worth remembering.</span>
+        </h2>
+        <p class="mt-4 max-w-xl text-sm leading-7 text-(--muted)">
+          Strategic visual identities that communicate your business with
+          clarity and character.
+        </p>
+      </div>
+
+      <div
+        class="glass-card p-6 sm:p-8 md:p-10"
+      >
+        <div class="mb-6 flex items-center justify-between">
+          <h3 class="text-lg font-bold">Branding Services</h3>
+          <span class="text-[9px] font-bold tracking-widest text-(--muted)">
+            PROJECT BASED
+          </span>
+        </div>
+
+        {brandingPrices.map((item) => (
+          <div class="flex min-h-16 items-center gap-3 border-b border-(--border) py-3 last:border-0">
+            <span class="min-w-0 flex-1 text-xs leading-6 text-white/70">
+              {item.name}
+            </span>
+            <strong class="shrink-0 text-xs text-(--accent)">
+              {formatPrice(item.min, item.max)}
+              <small class="text-[10px] font-normal text-(--muted)"> EGP</small>
+            </strong>
+            <button
+              type="button"
+              class="copy-price flex items-center gap-3 rounded p-1 text-sm text-(--muted) hover:text-(--accent)"
+              data-copy={`${formatPrice(item.min, item.max)} EGP`}
+              aria-label={`Copy ${item.name} price`}
+            >
+              <CopyIcon size={16} />
+            </button>
+          </div>
+        ))}
+      </div>
+
+      <div class="mb-8 mt-20">
+        <span class="text-[11px] font-bold tracking-[.13em] text-(--accent)">
+          BRANDING PACKAGES
+        </span>
+        <h3 class="heading-3 mt-4">
+          Find your brand's <span class="text-(--accent)">identity.</span>
+        </h3>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        {brandingPackages.map((pkg) => (
+          <article
+            class:list={[
+              "glass-card p-6 sm:p-8 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40",
+              pkg.popular
+                ? "border-(--accent) bg-primary/5"
+                : "border-(--border)",
+            ]}
+          >
+            {pkg.popular && (
+              <span class="mb-4 inline-block rounded bg-(--accent) px-2 py-1 text-[9px] font-extrabold tracking-wider text-black">
+                RECOMMENDED
+              </span>
+            )}
+            <h4 class="text-lg font-bold">{pkg.name}</h4>
+            {pkg.description && (
+              <p class="mt-2 text-xs text-(--muted)">{pkg.description}</p>
+            )}
+            <div class="my-5 text-3xl font-extrabold tracking-tight text-(--accent)">
+              {formatPrice(pkg.price)}
+              <small class="text-xs font-normal text-(--muted)"> EGP</small>
+            </div>
+
+            <details class="group border-t border-(--border) pt-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between text-xs font-semibold [&::-webkit-details-marker]:hidden">
+                What's included
+                <span class="text-lg text-(--accent) transition-transform group-open:rotate-45">
+                  +
+                </span>
+              </summary>
+              <ul class="mt-4 space-y-3 ps-4 text-xs leading-5 text-(--muted) marker:text-(--accent) list-disc">
+                {pkg.features.map((feature) => (
+                  <li>{feature}</li>
+                ))}
+              </ul>
+            </details>
+
+            <button
+              type="button"
+              class="copy-price flex items-center gap-3 mt-6 text-xs text-(--muted) hover:text-(--accent)"
+              data-copy={`${pkg.description ? "Starting from " : ""}${pkg.price.toLocaleString("en-US")} EGP`}
+            >
+              <CopyIcon size={16} /> Copy price
+            </button>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- WEB DEVELOPMENT -->
+    <section id="web" class="scroll-mt-24 border-b border-(--border) py-24">
+      <div class="mb-12">
+        <span class="text-[11px] font-bold tracking-[.13em] text-(--accent)">
+          03 / WEB DEVELOPMENT
+        </span>
+        <h2 class="heading-2 mt-5">
+          Digital experiences.
+          <br />
+          <span class="text-(--accent)">Built to perform.</span>
+        </h2>
+        <p class="mt-4 max-w-xl text-sm leading-7 text-(--muted)">
+          Modern websites and web applications designed around your business
+          goals.
+        </p>
+      </div>
+
+      <!-- Technologies -->
+      <div class="mb-9 grid gap-4 sm:grid-cols-2">
+        <article
+          class="glass-card p-6 sm:p-8 transition-colors hover:border-primary/40"
+        >
+          <div class="grid size-12 place-items-center rounded-lg bg-(--accent) text-2xl font-black text-black">
+            <AstroidIcon />
+          </div>
+          <h3 class="mt-7 text-xl font-bold">Astro Development</h3>
+          <p class="mt-3 text-sm leading-7 text-(--muted)">
+            Fast, lightweight websites for content-driven experiences, blogs,
+            portfolios and business websites.
+          </p>
+          <span class="mt-5 inline-block text-[9px] font-bold tracking-widest text-(--accent)">
+            PERFORMANCE FIRST
+          </span>
+        </article>
+
+        <article
+          class="glass-card p-6 sm:p-8 transition-colors hover:border-primary/40"
+        >
+          <div class="grid size-12 place-items-center rounded-lg bg-(--accent) text-2xl font-black text-black">
+            <RiNextjsLine />
+          </div>
+          <h3 class="mt-7 text-xl font-bold">Next.js Development</h3>
+          <p class="mt-3 text-sm leading-7 text-(--muted)">
+            Dynamic websites, applications, authentication, dashboards and
+            complex integrations.
+          </p>
+          <span class="mt-5 inline-block text-[9px] font-bold tracking-widest text-(--accent)">
+            FLEXIBLE & DYNAMIC
+          </span>
+        </article>
+      </div>
+
+      <p class="mb-7 max-w-3xl text-xs leading-7 text-(--muted)">
+        Astro is suitable for content-driven websites, blogs, portfolios and
+        business websites. Next.js is suitable for dynamic websites,
+        applications, authentication, dashboards and complex integrations.
+        Pricing depends on project scope and functionality, not simply the
+        framework.
+      </p>
+
+      <div class="grid gap-5 lg:grid-cols-2">
+        {[
+          { title: "Astro Projects", tag: "ASTRO", items: astroPrices },
+          { title: "Next.js Projects", tag: "NEXT.JS", items: nextPrices },
+        ].map((group) => (
+          <div
+            class="glass-card p-6 sm:p-8 md:p-10"
+          >
+            <div class="mb-6 flex items-center justify-between">
+              <h3 class="text-lg font-bold">{group.title}</h3>
+              <span class="text-[9px] font-bold tracking-widest text-(--muted)">
+                {group.tag}
+              </span>
+            </div>
+            {group.items.map((item) => (
+              <div class="flex min-h-16 items-center gap-2 border-b border-(--border) py-3 last:border-0">
+                <span class="min-w-0 flex-1 text-xs leading-6 text-white/70">
+                  {item.name}
+                </span>
+                <strong class="shrink-0 text-end text-xs text-(--accent)">
+                  {item.max
+                    ? formatPrice(item.min, item.max)
+                    : `Starting from ${formatPrice(item.min)}`}
+                  <small class="text-[10px] font-normal text-(--muted)">
+                    {" "}
+                    EGP
+                  </small>
+                </strong>
+                <button
+                  type="button"
+                  class="copy-price flex items-center gap-3 rounded p-1 text-sm text-(--muted) hover:text-(--accent)"
+                  data-copy={`${item.max ? formatPrice(item.min, item.max) : `Starting from ${formatPrice(item.min)}`} EGP`}
+                  aria-label={`Copy ${item.name} price`}
+                >
+                  <CopyIcon size={16} />
+                </button>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+
+      <!-- Additional services -->
+      <div
+        class="glass-card mt-6 p-6 sm:p-8 md:p-10"
+      >
+        <div class="mb-6 flex items-center justify-between">
+          <h3 class="text-lg font-bold">Additional Services</h3>
+          <span class="text-[9px] font-bold tracking-widest text-(--muted)">
+            ADD-ONS
+          </span>
+        </div>
+
+        {additionalServices.map((item) => (
+          <div class="flex min-h-16 items-center gap-3 border-b border-(--border) py-3 last:border-0">
+            <span class="min-w-0 flex-1 text-xs leading-6 text-white/70">
+              {item.name}
+            </span>
+            <strong class="shrink-0 text-xs text-(--accent)">
+              {formatPrice(item.min, item.max)}
+              <small class="text-[10px] font-normal text-(--muted)">
+                {" "}
+                EGP{item.unit || ""}
+              </small>
+            </strong>
+            <button
+              type="button"
+              class="copy-price flex items-center gap-3 rounded p-1 text-sm text-(--muted) hover:text-(--accent)"
+              data-copy={`${formatPrice(item.min, item.max)} EGP${item.unit || ""}`}
+              aria-label={`Copy ${item.name} price`}
+            >
+              <CopyIcon size={16} />
+            </button>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- BUSINESS PACKAGES -->
+    <section
+      id="business-packages"
+      class="scroll-mt-24 border-b border-(--border) py-24"
+    >
+      <div class="mb-12">
+        <span class="text-[11px] font-bold tracking-[.13em] text-(--accent)">
+          04 / COMPLETE SOLUTIONS
+        </span>
+        <h2 class="heading-2 mt-5">
+          Everything your business{" "}
+          <span class="text-(--accent)">needs to grow.</span>
+        </h2>
+        <p class="mt-4 max-w-xl text-sm leading-7 text-(--muted)">
+          Combined creative and development solutions to launch or elevate your
+          digital presence.
+        </p>
+      </div>
+
+      <div class="grid gap-4 lg:grid-cols-3">
+        {businessPackages.map((pkg) => (
+          <article
+            class:list={[
+              "glass-card p-6 sm:p-8 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40",
+              pkg.popular
+                ? "border-(--accent) bg-primary/5"
+                : "border-(--border)",
+            ]}
+          >
+            {pkg.popular && (
+              <span class="mb-4 inline-block rounded bg-(--accent) px-2 py-1 text-[9px] font-extrabold tracking-wider text-black">
+                RECOMMENDED
+              </span>
+            )}
+            <h3 class="min-h-12 text-lg font-bold leading-6">{pkg.name}</h3>
+            {pkg.description && (
+              <p class="mt-2 text-xs text-(--muted)">{pkg.description}</p>
+            )}
+            <div class="my-6 text-3xl font-extrabold tracking-tight text-(--accent)">
+              {formatPrice(pkg.price)}
+              <small class="text-xs font-normal text-(--muted)"> EGP</small>
+            </div>
+
+            <ul class="space-y-4 border-t border-(--border) pt-6 text-xs leading-5 text-white/70">
+              {pkg.features.map((feature) => (
+                <li class="flex gap-3">
+                  <span class="text-(--accent)">
+                    <Check />
+                  </span>
+                  {feature}
+                </li>
+              ))}
+            </ul>
+
+            <button
+              type="button"
+              class="copy-price flex items-center gap-3 mt-7 text-xs text-(--muted) hover:text-(--accent)"
+              data-copy={`${pkg.description ? "Starting from " : ""}${pkg.price.toLocaleString("en-US")} EGP`}
+            >
+              <CopyIcon size={16} /> Copy price
+            </button>
+          </article>
+        ))}
+      </div>
+
+      <p class="mt-6 text-xs leading-6 text-(--muted)">
+        Package prices are estimates based on the described scope. Custom
+        requirements may affect the final quotation.
+      </p>
+    </section>
+
+    <!-- QUOTATION CALCULATOR -->
+    <section id="calculator" class="border-b border-(--border) py-24">
+      <div class="mb-12">
+        <span class="text-[11px] font-bold tracking-[.13em] text-(--accent)">
+          05 / PROJECT ESTIMATOR
+        </span>
+        <h2 class="heading-2 mt-5">
+          Let's calculate <span class="text-(--accent)">your project.</span>
+        </h2>
+        <p class="mt-4 text-sm leading-7 text-(--muted)">
+          Build an estimated quotation based on your requirements.
+        </p>
+      </div>
+
+      <div
+        class="glass-card grid gap-6 p-6 sm:p-8 lg:grid-cols-[1.2fr_.8fr]"
+      >
+        <div class="grid content-start gap-6">
+          <div class="grid gap-2">
+            <label for="quote-category" class="text-xs font-semibold">
+              Service category
+            </label>
+            <select
+              id="quote-category"
+              class={cn(baseInput, "appearance-none cursor-pointer mt-0 pr-10")}
+            >
+              {[
+                "Social Media",
+                "Branding",
+                "Astro Development",
+                "Next.js Development",
+                "Additional Services",
+                "Business Packages",
+              ].map((item) => (
+                <option value={item}>{item}</option>
+              ))}
+            </select>
+          </div>
+
+          <div class="grid gap-2">
+            <label for="quote-service" class="text-xs font-semibold">
+              Select a service or package
+            </label>
+            <select
+              id="quote-service"
+              class={cn(baseInput, "appearance-none cursor-pointer mt-0 pr-10")}
+            ></select>
+          </div>
+
+          <div class="grid gap-2">
+            <label for="quote-quantity" class="text-xs font-semibold">
+              Quantity
+            </label>
+            <input
+              id="quote-quantity"
+              type="number"
+              min="1"
+              value="1"
+              class={baseInput}
+            />
+            <span class="text-[11px] text-(--muted)">
+              For multiple units of the selected service.
+            </span>
+          </div>
+
+          <div class="grid gap-2">
+            <label for="quote-custom" class="text-xs font-semibold">
+              Additional costs / Custom budget (EGP)
+            </label>
+            <input
+              id="quote-custom"
+              type="number"
+              min="0"
+              value="0"
+              class={baseInput}
+            />
+          </div>
+
+          <div class="grid gap-2">
+            <label for="quote-deposit" class="text-xs font-semibold">
+              Deposit percentage
+            </label>
+            <select
+              id="quote-deposit"
+              class={cn(baseInput, "appearance-none cursor-pointer mt-0 pr-10")}
+            >
+              <option value="30">30%</option>
+              <option value="40">40%</option>
+              <option value="50" selected>
+                50%
+              </option>
+              <option value="60">60%</option>
+            </select>
+          </div>
+
+          <p class="text-[11px] leading-6 text-(--muted)">
+            Estimates are based on the selected starting price. Final quotations
+            may vary according to project scope and requirements.
+          </p>
+        </div>
+
+        <!-- Result -->
+        <div class="flex flex-col justify-center rounded-3xl border border-primary/20 bg-neutral-900/70 p-6 sm:p-8">
+          <span class="text-[10px] font-bold tracking-widest text-(--accent)">
+            YOUR ESTIMATED QUOTATION
+          </span>
+
+          <div
+            id="quote-total"
+            class="my-7 wrap-break-word text-3xl font-extrabold tracking-tight sm:text-4xl"
+          >
+            0 <small class="text-xs font-normal text-(--muted)">EGP</small>
+          </div>
+
+          <div class="my-4 h-px bg-white/10"></div>
+
+          <div class="my-3 flex items-center justify-between gap-3 text-xs">
+            <span class="text-(--muted)">Required deposit</span>
+            <strong id="quote-deposit-value" class="text-end text-(--accent)">
+              0 EGP
+            </strong>
+          </div>
+
+          <div class="my-3 flex items-center justify-between gap-3 text-xs">
+            <span class="text-(--muted)">Remaining balance</span>
+            <strong id="quote-remaining" class="text-end text-(--accent)">
+              0 EGP
+            </strong>
+          </div>
+
+          <div class="my-4 h-px bg-white/10"></div>
+
+          <PrimaryBtn
+            id="copy-quote"
+            type="button"
+            text="Copy quotation"
+            variant="secondary"
+            className="w-full"
+          />
+
+          <span class="mt-4 text-[10px] leading-5 text-(--muted)">
+            This is an estimated quotation, not a final invoice.
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- POLICIES -->
+    <section class="border-b border-(--border) py-24">
+      <div class="mb-12">
+        <span class="text-[11px] font-bold tracking-[.13em] text-(--accent)">
+          06 / WORKING TOGETHER
+        </span>
+        <h2 class="heading-2 mt-5">
+          Clear terms.
+          <br />
+          <span class="text-(--accent)">Better collaboration.</span>
+        </h2>
+        <p class="mt-4 max-w-xl text-sm leading-7 text-(--muted)">
+          A few things to know before we start working together.
+        </p>
+      </div>
+
+      <div class="border-t border-(--border)">
+        {policies.map((policy, index) => (
+          <div class="grid grid-cols-[30px_1fr_20px] items-center gap-4 border-b border-(--border) py-6 sm:grid-cols-[45px_1fr_25px]">
+            <span class="text-xs text-(--accent)">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <p class="m-0 text-xs leading-7 text-white/70 sm:text-sm">
+              {policy}
+            </p>
+            <span class="text-xs text-(--muted)">↗</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector("#pricing");
+
+  if (root && !root.hasAttribute("data-initialized")) {
+    root.setAttribute("data-initialized", "true");
+
+    const $ = (selector: string) => root.querySelector(selector);
+
+    interface QuoteOption {
+      name: string;
+      min: number;
+      category: string;
+    }
+
+    const serializedOptions = root.getAttribute("data-quote-options");
+    if (!serializedOptions) {
+      throw new Error("Pricing calculator options are missing.");
+    }
+
+    const options = JSON.parse(serializedOptions) as QuoteOption[];
+    const optionsByCategory = new Map<string, QuoteOption[]>();
+
+    for (const option of options) {
+      const categoryOptions = optionsByCategory.get(option.category) ?? [];
+      categoryOptions.push(option);
+      optionsByCategory.set(option.category, categoryOptions);
+    }
+
+    const numberFormatter = new Intl.NumberFormat("en-US", {
+      maximumFractionDigits: 0,
+    });
+    const money = (value: number) =>
+      `${numberFormatter.format(Math.round(value))} EGP`;
+
+    const category = $("#quote-category") as HTMLSelectElement;
+    const service = $("#quote-service") as HTMLSelectElement;
+    const quantity = $("#quote-quantity") as HTMLInputElement;
+    const custom = $("#quote-custom") as HTMLInputElement;
+    const deposit = $("#quote-deposit") as HTMLSelectElement;
+
+    const totalOutput = $("#quote-total")!;
+    const depositOutput = $("#quote-deposit-value")!;
+    const remainingOutput = $("#quote-remaining")!;
+
+    let currentQuote = "";
+
+    function calculate() {
+      const selected = optionsByCategory.get(category.value)?.[
+        Number(service.value)
+      ];
+
+      if (!selected) return;
+
+      const count = Math.max(1, Number(quantity.value) || 1);
+      const additional = Math.max(0, Number(custom.value) || 0);
+      const percentage = Number(deposit.value) / 100;
+
+      const total = selected.min * count + additional;
+      const depositAmount = total * percentage;
+      const remaining = total - depositAmount;
+
+      totalOutput.innerHTML = `${money(total)} <small class="text-xs font-normal text-[var(--muted)]">EGP</small>`;
+
+      depositOutput.textContent = money(depositAmount);
+      remainingOutput.textContent = money(remaining);
+
+      currentQuote = [
+        "DESIGNS BY EYAD — PROJECT ESTIMATE",
+        "------------------------------",
+        `Category: ${selected.category}`,
+        `Service: ${selected.name}`,
+        `Quantity: ${count}`,
+        `Estimated total: ${money(total)}`,
+        `Deposit (${percentage * 100}%): ${money(depositAmount)}`,
+        `Remaining balance: ${money(remaining)}`,
+        "------------------------------",
+        "This is an estimated quotation, not a final invoice.",
+      ].join("\n");
+    }
+
+    function updateServices() {
+      service.replaceChildren();
+
+      (optionsByCategory.get(category.value) ?? []).forEach((item, index) => {
+        const option = document.createElement("option");
+        option.value = String(index);
+        option.textContent = item.name;
+        service.appendChild(option);
+      });
+
+      calculate();
+    }
+
+    category.addEventListener("change", updateServices);
+    service.addEventListener("change", calculate);
+    quantity.addEventListener("input", calculate);
+    custom.addEventListener("input", calculate);
+    deposit.addEventListener("change", calculate);
+
+    root.addEventListener("click", async (event) => {
+      if (!(event.target instanceof Element)) return;
+
+      const button = event.target.closest<HTMLButtonElement>(".copy-price");
+      if (!button) return;
+
+      const value = button.dataset.copy;
+      if (!value) return;
+
+      try {
+        await navigator.clipboard.writeText(value);
+        const previous = button.innerHTML;
+        button.innerHTML = "✓ Copied!";
+        button.classList.add("text-primary");
+
+        window.setTimeout(() => {
+          button.innerHTML = previous;
+          button.classList.remove("text-primary");
+        }, 1500);
+      } catch {
+        button.textContent = "Copy unavailable";
+      }
+    });
+
+    // Copy quotation
+    $("#copy-quote")?.addEventListener("click", async (event) => {
+      const button = event.currentTarget as HTMLButtonElement;
+      const previous = button.innerHTML;
+
+      try {
+        await navigator.clipboard.writeText(currentQuote);
+        button.innerHTML = "✓ Quotation copied!";
+      } catch {
+        button.textContent = "Copy unavailable";
+      }
+
+      window.setTimeout(() => {
+        button.innerHTML = previous;
+      }, 2000);
+    });
+
+    // Active navigation
+    const links = root.querySelectorAll<HTMLAnchorElement>(".nav-link");
+
+    const navigationObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          links.forEach((link) => {
+            const active = link.hash === `#${entry.target.id}`;
+
+            link.classList.toggle("bg-primary", active);
+            link.classList.toggle("text-black", active);
+            link.classList.toggle("text-[var(--muted)]", !active);
+          });
+        });
+      },
+      { rootMargin: "-25% 0px -65% 0px" },
+    );
+
+    ["social", "branding", "web", "business-packages"].forEach((id) => {
+      const section = root.querySelector(`#${id}`);
+      if (section) navigationObserver.observe(section);
+    });
+
+    updateServices();
+  }
+</script>
+
+<style>
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #pricing,
+    #pricing * {
+      scroll-behavior: auto !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>

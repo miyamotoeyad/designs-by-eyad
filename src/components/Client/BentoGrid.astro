@@ -4,121 +4,587 @@ import AnimatedNum from "./AnimatedNum.astro";
 import { RiArrowRightLine } from "@remixicon/react";
 import { getCollection } from "astro:content";
 import { Image } from "astro:assets";
-import artworkImg from "@/assets/artwork-grid.png"; // Statically import
+import artworkImg from "@/assets/artwork-grid.png";
+import { ArrowUpRightIcon } from "lucide-react";
 
 const designs = await getCollection("design");
 const webs = await getCollection("web");
 const totalProjects = designs.length + webs.length;
 ---
 
-<div
-  class="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-4 lg:gap-5 mx-auto w-full"
->
-  <div
-    class="relative col-span-2 row-span-2 rounded-[2.5rem] bg-neutral-900 border border-white/5 overflow-hidden p-8 lg:p-12 flex flex-col justify-between min-h-100"
-  >
-    <p
-      aria-hidden="true"
-      class="absolute -bottom-4 -right-3 font-bebas uppercase leading-none text-white/3 pointer-events-none select-none text-[120px] md:text-[160px]"
-    >
-      Design
-    </p>
-
-    <div class="flex items-center gap-3 relative z-10">
-      <span class="relative flex h-2 w-2">
-        <span
-          class="animate-ping absolute h-full w-full rounded-full bg-primary opacity-60"
-        ></span>
-        <span class="relative rounded-full h-2 w-2 bg-primary"></span>
+<div class="grid grid-cols-1 md:grid-cols-6 gap-3 lg:gap-4 w-full mx-auto">
+  <!-- Main introduction -->
+  <section class="relative md:col-span-3 md:row-span-2 min-h-97.5 md:min-h-115 overflow-hidden rounded-4xl bg-neutral-950 border border-white/[0.07] p-7 md:p-10 flex flex-col justify-between group">
+    <div class="absolute inset-0 pointer-events-none overflow-hidden">
+      <div class="absolute -top-32 -right-32 w-96 h-96 bg-primary/8 rounded-full blur-[100px]"></div>
+      <span class="absolute bottom-5 right-5 font-bebas text-[150px] md:text-[220px] leading-none text-white/2.5 select-none">
+        EYAD
       </span>
-      <span
-        class="font-mono text-[10px] uppercase tracking-[0.3em] text-white/30"
-        >Available for work</span
-      >
+      <div class="absolute inset-0 opacity-[0.035] bg-[radial-gradient(#fff_1px,transparent_1px)] bg-size-[18px_18px]"></div>
     </div>
 
-    <div class="relative z-10 flex flex-col gap-5 my-auto py-8">
-      <h1
-        class="font-bebas uppercase leading-[0.88] tracking-[-0.01em] text-white text-[48px] md:text-[88px]"
-      >
-        Brand Identity<br />
-        <span style="-webkit-text-stroke: 1.5px #e5fe00; color: transparent;"
-          >That Sticks.</span
-        >
+    <div class="relative z-10 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60"></span>
+          <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-primary"></span>
+        </span>
+        <span class="font-mono text-[10px] uppercase tracking-[0.25em] text-white/45">
+          Available for projects
+        </span>
+      </div>
+      <span class="font-mono text-[10px] text-white/25">EG / 2026</span>
+    </div>
+
+    <div class="relative z-10 my-auto py-10">
+      <p class="font-mono text-[10px] uppercase tracking-[0.3em] text-primary mb-5">
+        Independent Creative Designer
+      </p>
+
+      <h1 class="font-bebas uppercase text-white leading-[0.82] text-[clamp(3.8rem,8vw,7rem)]">
+        Design that
+        <br />
+        <span class="text-primary">means</span>
+        <br />
+        something.
       </h1>
-      <p class="text-[14px] text-white/40 leading-relaxed max-w-xs">
-        Visual communication for businesses that want to be remembered — from
-        Aswan, Egypt to the world.
+
+      <p class="mt-7 max-w-sm text-sm leading-relaxed text-white/45">
+        Building meaningful visual identities and digital experiences for brands
+        that want to stand out — from Aswan, Egypt to the world.
       </p>
     </div>
 
-    <div class="relative z-10">
-      <PrimaryBtn link="/contact" text="Start a Project" variant="secondary" target={false} />
+    <div class="relative z-10 flex flex-wrap items-center gap-4">
+      <PrimaryBtn
+        link="/contact"
+        text="Start a Project"
+        variant="secondary"
+        target={false}
+      />
+      <a
+        href="/portfolio"
+        class="group/link inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-white/45 hover:text-primary transition-colors"
+      >
+        Explore Work
+        <ArrowUpRightIcon className="transition-transform group-hover/link:translate-x-1 group-hover/link:-translate-y-1" />
+      </a>
     </div>
-  </div>
+  </section>
 
-  <div
-    class="group relative col-span-2 bg-neutral-900 border border-white/5 rounded-[2.5rem] overflow-hidden flex items-end min-h-[250px] transition-colors duration-500 hover:border-primary/20"
+  <!-- Profile image -->
+  <a
+    href="/about"
+    aria-label="About Eyad"
+    class="profile-card group relative md:col-span-3 md:row-span-2 min-h-97.5 md:min-h-115 rounded-4xl overflow-hidden bg-neutral-900 border border-white/[0.07]"
+  >
+    <div class="ascii-card absolute inset-0 overflow-hidden bg-neutral-950">
+      <img
+        src="/me.png"
+        alt="Eyad Farah"
+        class="ascii-source"
+        loading="eager"
+        decoding="async"
+      />
+
+      <canvas class="ascii-canvas" aria-hidden="true"></canvas>
+
+      <div class="absolute inset-0 pointer-events-none bg-linear-to-t from-black via-transparent to-black/20"></div>
+
+      <div class="absolute inset-0 p-7 md:p-9 flex flex-col justify-between z-10 pointer-events-none">
+        <div class="flex justify-between">
+          <span class="px-3 py-2 rounded-full border border-white/15 bg-black/30 backdrop-blur-md font-mono text-[9px] uppercase tracking-[0.2em] text-white/70">
+            The Creative Mind
+          </span>
+          <span class="font-mono text-[10px] text-primary">ASCII_001</span>
+        </div>
+
+        <div>
+          <p class="font-mono text-[9px] uppercase tracking-[0.3em] text-primary mb-3">
+            Designer · Developer · Artist
+          </p>
+
+          <h2 class="font-bebas uppercase text-white text-5xl md:text-7xl leading-[0.85]">
+            Eyad
+            <br />
+            <span class="text-transparent [-webkit-text-stroke:1px_white]">
+              Farah.
+            </span>
+          </h2>
+
+          <p class="text-xs text-white/55 mt-5">
+            Move your cursor to reveal the code.
+          </p>
+        </div>
+      </div>
+    </div>
+  </a>
+
+  <!-- Artwork gallery -->
+  <a
+    href="/artworks"
+    class="group relative md:col-span-3 min-h-57.5 rounded-4xl overflow-hidden bg-neutral-900 border border-white/[0.07] flex items-end"
   >
     <div class="absolute inset-0">
       <Image
         src={artworkImg}
-        alt="Artworks grid"
-        width={800}
-        quality={80}
-        class="w-full h-full object-cover object-right opacity-30 group-hover:opacity-50 group-hover:scale-105 transition-all duration-700 ease-out will-change-transform"
+        alt="Eyad's artwork collection"
+        width={900}
+        quality={85}
+        class="w-full h-full object-cover object-center opacity-35 group-hover:opacity-55 group-hover:scale-105 transition-all duration-700"
       />
-      <div
-        class="absolute inset-0 bg-linear-to-r from-neutral-900 via-neutral-900/70 to-transparent"
-      >
-      </div>
+      <div class="absolute inset-0 bg-linear-to-r from-neutral-950 via-neutral-950/50 to-transparent"></div>
     </div>
 
-    <div class="relative z-10 p-8 flex flex-col gap-4">
-      <h2
-        class="font-bebas uppercase leading-[0.9] text-white text-[28px] md:text-[42px]"
-      >
-        Step Into<br /><span class="text-primary">Artworks</span>
-      </h2>
-      <a
-        href="/artworks"
-        class="group/link inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-white/40 hover:text-primary transition-colors"
-      >
-        Explore gallery <RiArrowRightLine />
-      </a>
+    <div class="relative z-10 p-7 md:p-8 w-full flex items-end justify-between gap-4">
+      <div>
+        <p class="font-mono text-[9px] uppercase tracking-[0.3em] text-primary mb-3">
+          Beyond the pixels
+        </p>
+        <h2 class="font-bebas text-white uppercase text-4xl md:text-5xl leading-none">
+          Artworks & <span class="text-primary">Experiments</span>
+        </h2>
+        <p class="text-xs text-white/40 mt-3">
+          A collection of ideas, imagination and creativity.
+        </p>
+      </div>
+      <span class="h-11 w-11 shrink-0 rounded-full border border-white/20 text-white flex items-center justify-center group-hover:bg-primary group-hover:text-black group-hover:border-primary transition-all">
+        <ArrowUpRightIcon size={20} />
+      </span>
+    </div>
+  </a>
+
+  <!-- Projects stat -->
+  <div class="md:col-span-1 min-h-37.5 rounded-4xl bg-neutral-900 border border-white/[0.07] p-6 flex flex-col justify-between hover:border-primary/30 transition-colors">
+    <span class="font-mono text-[9px] uppercase tracking-[0.2em] text-white/35">
+      01 / Work
+    </span>
+    <div>
+      <p class="font-bebas text-primary text-5xl md:text-6xl leading-none">
+        +<AnimatedNum from={0} to={totalProjects} />
+      </p>
+      <p class="font-mono text-[9px] uppercase tracking-[0.2em] text-white/40 mt-2">
+        Projects
+      </p>
     </div>
   </div>
 
-  {
-    [
-      { val: totalProjects, label: "Brands Built" },
-      { val: 5, label: "Years Exp." },
-    ].map((stat, i) => (
-      <div
-        class:list={[
-          "col-span-1 rounded-[2.5rem] flex flex-col items-center justify-center p-6 relative overflow-hidden group min-h-35",
-          i === 0
-            ? "bg-neutral-900 border border-white/5 hover:border-primary/20"
-            : "bg-primary",
-        ]}
-      >
-        <p
-          class:list={[
-            "relative z-10 font-bebas leading-none tracking-tight text-[52px] md:text-[72px]",
-            i === 0 ? "text-white" : "text-black",
-          ]}
-        >
-          +<AnimatedNum from={0} to={stat.val} />
-        </p>
-        <p
-          class:list={[
-            "relative z-10 font-mono text-[9px] uppercase tracking-[0.3em] mt-2",
-            i === 0 ? "text-white/30" : "text-black/50",
-          ]}
-        >
-          {stat.label}
-        </p>
+  <!-- Experience stat -->
+  <div class="md:col-span-1 min-h-37.5 rounded-4xl bg-primary p-6 flex flex-col justify-between">
+    <span class="font-mono text-[9px] uppercase tracking-[0.2em] text-black/45">
+      02 / Journey
+    </span>
+    <div>
+      <p class="font-bebas text-black text-5xl md:text-6xl leading-none">
+        +<AnimatedNum from={0} to={5} />
+      </p>
+      <p class="font-mono text-[9px] uppercase tracking-[0.2em] text-black/55 mt-2">
+        Years Exp.
+      </p>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <a
+    href="/services"
+    class="group md:col-span-1 min-h-37.5 rounded-4xl bg-neutral-900 border border-white/[0.07] p-6 flex flex-col justify-between hover:border-primary/30 transition-colors"
+  >
+    <span class="font-mono text-[9px] uppercase tracking-[0.2em] text-white/35">
+      03 / Expertise
+    </span>
+    <div>
+      <p class="font-bebas text-white text-3xl leading-none group-hover:text-primary transition-colors">
+        What I
+        <br />
+        Do<span class="text-primary">.</span>
+      </p>
+      <div class="flex items-center gap-1 mt-3 text-white/35 group-hover:text-primary transition-colors">
+        <span class="font-mono text-[9px] uppercase tracking-wider">
+          Discover
+        </span>
+        <RiArrowRightLine size={13} />
       </div>
-    ))
-  }
+    </div>
+  </a>
 </div>
+
+<style>
+  .profile-card {
+    isolation: isolate;
+  }
+
+  .ascii-card {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: #050505;
+    cursor: crosshair;
+  }
+
+  .ascii-source {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: grayscale(1);
+    opacity: 1;
+    transition: opacity 300ms ease;
+  }
+
+  .ascii-canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    image-rendering: pixelated;
+    opacity: 0;
+    transition: opacity 250ms ease;
+  }
+
+  .ascii-card:hover .ascii-canvas {
+    opacity: 1;
+  }
+
+  .ascii-card:hover .ascii-source {
+    opacity: 0.08;
+  }
+</style>
+
+<script>
+  function initAsciiCards() {
+    const asciiCards = document.querySelectorAll<HTMLElement>(".ascii-card");
+
+    asciiCards.forEach((card) => {
+      if (card.dataset.asciiInitialized === "true") return;
+
+      const image = card.querySelector<HTMLImageElement>(".ascii-source");
+      const canvas = card.querySelector<HTMLCanvasElement>(".ascii-canvas");
+
+      if (!image || !canvas) return;
+
+      const ctx = canvas.getContext("2d", { alpha: false });
+
+      if (!ctx) return;
+
+      const offscreen = document.createElement("canvas");
+      const offCtx = offscreen.getContext("2d", {
+        willReadFrequently: true,
+      });
+
+      if (!offCtx) return;
+
+      const sourceImage = image;
+      const sourceCanvas = canvas;
+      const mainContext = ctx;
+      const offContext = offCtx;
+
+      card.dataset.asciiInitialized = "true";
+
+      // Configuration
+      const CHARS = " .:-=+*#%@";
+
+      const CELL_WIDTH = 7;
+      const CELL_HEIGHT = 12;
+
+      const MAX_DPR = 1.25;
+      const HOVER_RADIUS = 120;
+      const FRAME_INTERVAL = 1000 / 30;
+
+      let initialized = false;
+      let pointer: { x: number; y: number } | null = null;
+      let animationFrame: number | null = null;
+      let lastRenderTime = 0;
+      let rasterDirty = true;
+      let pixelData: Uint8ClampedArray | null = null;
+      let columns = 0;
+      let rows = 0;
+      let isVisible = true;
+
+      const controller = new AbortController();
+      const { signal } = controller;
+
+      function renderASCII() {
+        if (!sourceImage.complete || !sourceImage.naturalWidth) return;
+
+        const rect = card.getBoundingClientRect();
+
+        const width = Math.round(rect.width);
+        const height = Math.round(rect.height);
+
+        if (!width || !height) return;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+
+        // Canvas resolution
+        sourceCanvas.width = Math.round(width * dpr);
+        sourceCanvas.height = Math.round(height * dpr);
+
+        mainContext.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        // Character grid
+        const nextColumns = Math.ceil(width / CELL_WIDTH);
+        const nextRows = Math.ceil(height / CELL_HEIGHT);
+
+        if (rasterDirty || !pixelData || nextColumns !== columns || nextRows !== rows) {
+          columns = nextColumns;
+          rows = nextRows;
+
+          offscreen.width = columns;
+          offscreen.height = rows;
+
+          /*
+           * Preserve object-fit: cover.
+           * Crop the source image to match the card aspect ratio.
+           */
+          const sourceWidth = sourceImage.naturalWidth;
+          const sourceHeight = sourceImage.naturalHeight;
+
+          const sourceRatio = sourceWidth / sourceHeight;
+          const targetRatio = width / height;
+
+          let sx = 0;
+          let sy = 0;
+          let sw = sourceWidth;
+          let sh = sourceHeight;
+
+          if (sourceRatio > targetRatio) {
+            sw = sourceHeight * targetRatio;
+            sx = (sourceWidth - sw) / 2;
+          } else {
+            sh = sourceWidth / targetRatio;
+            sy = (sourceHeight - sh) / 2;
+          }
+
+          offContext.drawImage(sourceImage, sx, sy, sw, sh, 0, 0, columns, rows);
+          pixelData = offContext.getImageData(0, 0, columns, rows).data;
+          rasterDirty = false;
+        }
+
+        const pixels = pixelData;
+        if (!pixels) return;
+
+        // Black background
+        mainContext.fillStyle = "#050505";
+        mainContext.fillRect(0, 0, width, height);
+
+        mainContext.font = `${CELL_HEIGHT}px monospace`;
+        mainContext.textAlign = "center";
+        mainContext.textBaseline = "middle";
+
+        // Text rendering
+        for (let y = 0; y < rows; y++) {
+          for (let x = 0; x < columns; x++) {
+            const index = (y * columns + x) * 4;
+
+            const r = pixels[index];
+            const g = pixels[index + 1];
+            const b = pixels[index + 2];
+
+            // Grayscale brightness
+            const brightness = 0.299 * r + 0.587 * g + 0.114 * b;
+
+            if (brightness < 18) continue;
+
+            // Convert brightness to ASCII
+            const charIndex = Math.floor(
+              (brightness / 255) * (CHARS.length - 1),
+            );
+
+            const character = CHARS[charIndex];
+
+            if (character === " ") continue;
+
+            const charX = x * CELL_WIDTH + CELL_WIDTH / 2;
+            const charY = y * CELL_HEIGHT + CELL_HEIGHT / 2;
+
+            // Base opacity
+            const opacity = Math.max(0.12, brightness / 255);
+
+            // Default white characters
+            let red = 255;
+            let green = 255;
+            let blue = 255;
+
+            // Yellow cursor interaction
+            let proximity = 0;
+
+            if (pointer) {
+              const dx = charX - pointer.x;
+              const dy = charY - pointer.y;
+
+              const distance = Math.sqrt(dx * dx + dy * dy);
+
+              proximity = Math.max(0, 1 - distance / HOVER_RADIUS);
+
+              // Smooth falloff
+              proximity = proximity * proximity;
+
+              // Blend white into warm yellow
+              green = 255 - 55 * proximity;
+              blue = 255 - 210 * proximity;
+            }
+
+            mainContext.fillStyle = `rgba(
+            ${Math.round(red)},
+            ${Math.round(green)},
+            ${Math.round(blue)},
+            ${opacity}
+          )`;
+
+            // Yellow glow around the cursor
+            if (proximity > 0.08) {
+              mainContext.shadowColor = "rgba(250, 204, 21, 0.8)";
+              mainContext.shadowBlur = proximity * 9;
+            } else {
+              mainContext.shadowBlur = 0;
+            }
+
+            mainContext.fillText(character, charX, charY);
+          }
+        }
+
+        mainContext.shadowBlur = 0;
+
+        initialized = true;
+      }
+
+      function scheduleRender() {
+        if (!isVisible || document.hidden) return;
+
+        if (animationFrame !== null) {
+          cancelAnimationFrame(animationFrame);
+        }
+
+        animationFrame = requestAnimationFrame(() => {
+          animationFrame = null;
+
+          const now = performance.now();
+          if (now - lastRenderTime < FRAME_INTERVAL) {
+            return;
+          }
+
+          lastRenderTime = now;
+          renderASCII();
+        });
+      }
+
+      function prepareImage() {
+        if (initialized) return;
+
+        if (!sourceImage.complete || !sourceImage.naturalWidth) return;
+
+        rasterDirty = true;
+        scheduleRender();
+      }
+
+      function updatePointer(event: PointerEvent) {
+        const rect = card.getBoundingClientRect();
+
+        const nextPointer = {
+          x: event.clientX - rect.left,
+          y: event.clientY - rect.top,
+        };
+
+        if (
+          pointer &&
+          Math.abs(nextPointer.x - pointer.x) < 3 &&
+          Math.abs(nextPointer.y - pointer.y) < 3
+        ) {
+          return;
+        }
+
+        pointer = nextPointer;
+
+        if (!initialized) {
+          prepareImage();
+        } else {
+          scheduleRender();
+        }
+      }
+
+      // Mouse interaction
+      card.addEventListener("pointerenter", updatePointer, { signal });
+
+      card.addEventListener("pointermove", updatePointer, { signal });
+
+      card.addEventListener(
+        "pointerleave",
+        () => {
+          pointer = null;
+          scheduleRender();
+        },
+        { signal },
+      );
+
+      // Image loading
+      sourceImage.addEventListener("load", prepareImage, { signal });
+
+      // Responsive rendering
+      const resizeObserver = new ResizeObserver(() => {
+        if (initialized) {
+          rasterDirty = true;
+          scheduleRender();
+        }
+      });
+
+      resizeObserver.observe(card);
+
+      const visibilityObserver = new IntersectionObserver(
+        ([entry]) => {
+          isVisible = entry.isIntersecting;
+
+          if (isVisible && initialized) {
+            scheduleRender();
+          } else if (animationFrame !== null) {
+            cancelAnimationFrame(animationFrame);
+            animationFrame = null;
+          }
+        },
+        { rootMargin: "150px" },
+      );
+
+      visibilityObserver.observe(card);
+
+      const handleDocumentVisibility = () => {
+        if (!document.hidden && isVisible && initialized) {
+          scheduleRender();
+        } else if (document.hidden && animationFrame !== null) {
+          cancelAnimationFrame(animationFrame);
+          animationFrame = null;
+        }
+      };
+
+      document.addEventListener("visibilitychange", handleDocumentVisibility, {
+        signal,
+      });
+
+      // Cleanup for Astro View Transitions
+      document.addEventListener(
+        "astro:before-swap",
+        () => {
+          resizeObserver.disconnect();
+          visibilityObserver.disconnect();
+          controller.abort();
+
+          if (animationFrame !== null) {
+            cancelAnimationFrame(animationFrame);
+          }
+
+          delete card.dataset.asciiInitialized;
+        },
+        { once: true },
+      );
+    });
+  }
+
+  // Initial page load
+  initAsciiCards();
+
+  // Astro navigation
+  document.addEventListener("astro:page-load", initAsciiCards);
+</script>

@@ -98,6 +98,24 @@
 
 /* --- Reusable Components (Utilities) --- */
 @layer utilities {
+  .heading-1 {
+    @apply font-bebas uppercase tracking-[-0.01em] leading-[0.88] text-[clamp(3rem,9vw,10rem)];
+  }
+
+  .heading-2 {
+    @apply font-bebas uppercase tracking-[-0.01em] leading-[0.95] text-[clamp(2rem,5vw,4rem)];
+  }
+
+  .heading-3 {
+    @apply font-bebas uppercase tracking-[-0.01em] leading-[0.95] text-[clamp(1.5rem,4vw,3rem)];
+  }
+
+  html[lang="ar"] .heading-1,
+  html[lang="ar"] .heading-2,
+  html[lang="ar"] .heading-3 {
+    font-family: var(--font-arabicBold);
+  }
+
   /* Layout Containers */
   .section-container {
     @apply mx-auto w-full max-w-7xl px-6 py-16 md:py-24;

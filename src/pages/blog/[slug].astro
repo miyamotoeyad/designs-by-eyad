@@ -135,8 +135,7 @@ const articleSchema = JSON.stringify({
 
         <!-- Title — split stroke treatment -->
         <h1
-          class="font-bebas uppercase leading-[0.88] tracking-[-0.02em]"
-          style="font-size: clamp(52px, 9vw, 130px);"
+          class="heading-1"
         >
           {
             (() => {
@@ -208,6 +207,8 @@ const articleSchema = JSON.stringify({
                    prose-headings:uppercase
                    prose-headings:tracking-normal
                    prose-headings:mt-16 prose-headings:mb-6
+                   prose-h2:text-[clamp(2rem,5vw,4rem)] prose-h2:leading-[0.95]
+                   prose-h3:text-[clamp(1.5rem,4vw,3rem)] prose-h3:leading-[0.95]
                    prose-p:leading-[1.85] prose-p:text-white/70 prose-p:mb-8
                    prose-a:text-primary prose-a:no-underline prose-a:hover:underline
                    prose-img:rounded-2xl prose-img:border prose-img:border-white/10
@@ -347,10 +348,7 @@ const articleSchema = JSON.stringify({
                 Go
               </p>
               <div class="relative z-10 flex flex-col gap-6">
-                <h3
-                  class="font-bebas uppercase leading-[0.9] text-black"
-                  style="font-size: clamp(32px, 3vw, 44px);"
-                >
+                <h3 class="heading-3 text-black">
                   Ready to ignite your brand?
                 </h3>
                 <a

@@ -4,21 +4,25 @@ import { RiArrowRightLine, RiBehanceFill } from "@remixicon/react";
 type Variant = "primary" | "secondary" | "ghost" | "danger";
 
 interface Props {
-  link: string;
+  link?: string;
   text: string;
   target?: boolean;
-  class?: string;
+  className?: string;
   icon?: any;
   variant?: Variant;
+  id?: string;
+  type?: "button" | "submit" | "reset";
 }
 
 const {
   link,
   text,
   target = false,
-  class: className = "",
+  className: className = "",
   icon: CustomIcon,
   variant = "primary",
+  id,
+  type = "button",
 }: Props = Astro.props;
 
 const isBehance = text.toLowerCase().includes("behance");
@@ -36,7 +40,7 @@ const variantStyles: Record<
     icon: "bg-primary text-black",
   },
   secondary: {
-    base: "bg-primary text-black hover:bg-yellow-300",
+    base: "bg-primary text-black hover:bg-primary/90",
     icon: "bg-black text-primary",
   },
   ghost: {
@@ -52,35 +56,62 @@ const variantStyles: Record<
 const { base, icon: iconStyle } = variantStyles[variant];
 ---
 
-<a
-  href={link}
-  target={target ? "_blank" : "_self"}
-  rel={target ? "noopener noreferrer" : undefined}
-  class:list={[
-    // shared structure
-    "group shrink-0 inline-flex items-center gap-4",
-    "px-8 py-4 rounded-full",
-    "font-black text-[11px] uppercase tracking-[0.18em]",
-    "active:scale-[0.98] transition-all duration-200 w-fit",
-    // variant
-    base,
-    // caller override
-    className,
-  ]}
->
-  {CustomIcon && <CustomIcon className="w-4 h-4 shrink-0" />}
-  {!CustomIcon && isBehance && <RiBehanceFill className="w-4 h-4 shrink-0" />}
-
-  {text}
-
-  <span
-    class:list={[
-      "w-8 h-8 p-1 rounded-full shrink-0",
-      "flex items-center justify-center",
-      "group-hover:translate-x-1 transition-transform duration-200",
-      iconStyle,
-    ]}
-  >
-    <RiArrowRightLine />
-  </span>
-</a>
+{
+  link !== undefined ? (
+    <a
+      id={id}
+      href={link}
+      target={target ? "_blank" : "_self"}
+      rel={target ? "noopener noreferrer" : undefined}
+      class:list={[
+        "group shrink-0 inline-flex justify-between items-center gap-4",
+        "px-8 py-4 rounded-full",
+        "font-black text-[11px] uppercase tracking-[0.18em]",
+        "active:scale-[0.98] transition-all duration-200 w-fit",
+        base,
+        className,
+      ]}
+    >
+      {CustomIcon && <CustomIcon className="w-4 h-4 shrink-0" />}
+      {!CustomIcon && isBehance && <RiBehanceFill className="w-4 h-4 shrink-0" />}
+      {text}
+      <span
+        class:list={[
+          "w-8 h-8 p-1 rounded-full shrink-0",
+          "flex items-center justify-center",
+          "group-hover:translate-x-1 transition-transform duration-200",
+          iconStyle,
+        ]}
+      >
+        <RiArrowRightLine />
+      </span>
+    </a>
+  ) : (
+    <button
+      id={id}
+      type={type}
+      class:list={[
+        "group shrink-0 inline-flex justify-between items-center gap-4 cursor-pointer",
+        "px-8 py-4 rounded-full",
+        "font-black text-[11px] uppercase tracking-[0.18em]",
+        "active:scale-[0.98] transition-all duration-200 w-fit",
+        base,
+        className,
+      ]}
+    >
+      {CustomIcon && <CustomIcon className="w-4 h-4 shrink-0" />}
+      {!CustomIcon && isBehance && <RiBehanceFill className="w-4 h-4 shrink-0" />}
+      {text}
+      <span
+        class:list={[
+          "w-8 h-8 p-1 rounded-full shrink-0",
+          "flex items-center justify-center",
+          "group-hover:translate-x-1 transition-transform duration-200",
+          iconStyle,
+        ]}
+      >
+        <RiArrowRightLine />
+      </span>
+    </button>
+  )
+}
