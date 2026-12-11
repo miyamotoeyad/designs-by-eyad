@@ -75,8 +75,8 @@ const sections: Section[] = [
             src={s.image}
             width={600}
             height={600}
-            loading={index === 0 ? "eager" : "lazy"}
-            decoding={index === 0 ? "sync" : "async"}
+            loading="lazy"
+            decoding="async"
             class="group-hover:scale-105 group-hover:opacity-75 transition-all duration-700 ease-out aspect-square object-cover w-full h-full relative z-0"
           />
 

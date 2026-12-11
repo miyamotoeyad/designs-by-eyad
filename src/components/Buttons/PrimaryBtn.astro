@@ -12,106 +12,127 @@ interface Props {
   variant?: Variant;
   id?: string;
   type?: "button" | "submit" | "reset";
+  disabled?: boolean;
+  ariaLabel?: string;
 }
 
 const {
   link,
   text,
   target = false,
-  className: className = "",
+  className = "",
   icon: CustomIcon,
   variant = "primary",
   id,
   type = "button",
+  disabled = false,
+  ariaLabel,
 }: Props = Astro.props;
 
 const isBehance = text.toLowerCase().includes("behance");
 
-// ── Variant token maps ──────────────────────────────────────────
-const variantStyles: Record<
-  Variant,
-  {
-    base: string; // button bg + text
-    icon: string; // icon circle bg + text
-  }
-> = {
-  primary: {
-    base: "bg-black text-white hover:bg-neutral-900",
-    icon: "bg-primary text-black",
-  },
-  secondary: {
-    base: "bg-primary text-black hover:bg-primary/90",
-    icon: "bg-black text-primary",
-  },
-  ghost: {
-    base: "bg-transparent text-white border border-white/15 hover:border-primary/50 hover:text-primary",
-    icon: "bg-white/10 text-white group-hover:bg-primary group-hover:text-black",
-  },
-  danger: {
-    base: "bg-red-600 text-white hover:bg-red-500",
-    icon: "bg-white text-red-600",
-  },
+const variants: Record<Variant, string> = {
+  primary: [
+    "bg-black text-white border border-white/10",
+    "hover:bg-neutral-900 hover:border-primary/40",
+    "[&_.button-arrow]:bg-primary [&_.button-arrow]:text-black",
+  ].join(" "),
+
+  secondary: [
+    "bg-primary text-black border border-primary",
+    "hover:bg-[#f5d84a]",
+    "[&_.button-arrow]:bg-black [&_.button-arrow]:text-primary",
+  ].join(" "),
+
+  ghost: [
+    "bg-white/[0.04] text-white border border-white/15",
+    "hover:bg-white/[0.08] hover:border-primary/50 hover:text-primary",
+    "[&_.button-arrow]:bg-white/10 [&_.button-arrow]:text-white",
+    "hover:[&_.button-arrow]:bg-primary hover:[&_.button-arrow]:text-black",
+  ].join(" "),
+
+  danger: [
+    "bg-red-600 text-white border border-red-500",
+    "hover:bg-red-500",
+    "[&_.button-arrow]:bg-white [&_.button-arrow]:text-red-600",
+  ].join(" "),
 };
 
-const { base, icon: iconStyle } = variantStyles[variant];
+const buttonClasses = [
+  "group relative isolate inline-flex justify-between w-fit shrink-0 items-center gap-5",
+  "overflow-hidden rounded-full",
+  "px-6 py-3 pl-7",
+  "text-[11px] font-extrabold uppercase tracking-[0.16em]",
+  "transition-all duration-300 ease-out",
+  "hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]",
+  "focus-visible:outline-none focus-visible:ring-2",
+  "focus-visible:ring-primary focus-visible:ring-offset-2",
+  "focus-visible:ring-offset-black",
+  "disabled:pointer-events-none disabled:opacity-50",
+  variants[variant],
+  className,
+];
+
+const arrowClasses = [
+  "button-arrow relative flex size-9 shrink-0 items-center justify-center",
+  "rounded-full transition-all duration-300 ease-out",
+  "group-hover:rotate-[-35deg] group-hover:scale-105",
+];
 ---
 
-{
-  link !== undefined ? (
-    <a
-      id={id}
-      href={link}
-      target={target ? "_blank" : "_self"}
-      rel={target ? "noopener noreferrer" : undefined}
-      class:list={[
-        "group shrink-0 inline-flex justify-between items-center gap-4",
-        "px-8 py-4 rounded-full",
-        "font-black text-[11px] uppercase tracking-[0.18em]",
-        "active:scale-[0.98] transition-all duration-200 w-fit",
-        base,
-        className,
-      ]}
-    >
-      {CustomIcon && <CustomIcon className="w-4 h-4 shrink-0" />}
-      {!CustomIcon && isBehance && <RiBehanceFill className="w-4 h-4 shrink-0" />}
-      {text}
-      <span
-        class:list={[
-          "w-8 h-8 p-1 rounded-full shrink-0",
-          "flex items-center justify-center",
-          "group-hover:translate-x-1 transition-transform duration-200",
-          iconStyle,
-        ]}
-      >
-        <RiArrowRightLine />
-      </span>
-    </a>
-  ) : (
-    <button
-      id={id}
-      type={type}
-      class:list={[
-        "group shrink-0 inline-flex justify-between items-center gap-4 cursor-pointer",
-        "px-8 py-4 rounded-full",
-        "font-black text-[11px] uppercase tracking-[0.18em]",
-        "active:scale-[0.98] transition-all duration-200 w-fit",
-        base,
-        className,
-      ]}
-    >
-      {CustomIcon && <CustomIcon className="w-4 h-4 shrink-0" />}
-      {!CustomIcon && isBehance && <RiBehanceFill className="w-4 h-4 shrink-0" />}
-      {text}
-      <span
-        class:list={[
-          "w-8 h-8 p-1 rounded-full shrink-0",
-          "flex items-center justify-center",
-          "group-hover:translate-x-1 transition-transform duration-200",
-          iconStyle,
-        ]}
-      >
-        <RiArrowRightLine />
-      </span>
-    </button>
-  )
-}
+{link !== undefined ? (
+  <a
+    id={id}
+    href={link}
+    target={target ? "_blank" : undefined}
+    rel={target ? "noopener noreferrer" : undefined}
+    aria-label={ariaLabel}
+    class:list={buttonClasses}
+  >
+    <span
+      class="pointer-events-none absolute inset-0 -z-10 -translate-x-full bg-linear-to-r from-transparent via-white/8 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+      aria-hidden="true"
+    />
+
+    <span class="relative z-10 flex justify-between items-center gap-3">
+      {CustomIcon ? (
+        <CustomIcon className="size-4 shrink-0" aria-hidden="true" />
+      ) : isBehance ? (
+        <RiBehanceFill className="size-4 shrink-0" aria-hidden="true" />
+      ) : null}
+
+      <span>{text}</span>
+    </span>
+
+    <span class:list={arrowClasses} aria-hidden="true">
+      <RiArrowRightLine className="size-4.5" />
+    </span>
+  </a>
+) : (
+  <button
+    id={id}
+    type={type}
+    disabled={disabled}
+    aria-label={ariaLabel}
+    class:list={[...buttonClasses, "cursor-pointer"]}
+  >
+    <span
+      class="pointer-events-none absolute inset-0 -z-10 -translate-x-full bg-linear-to-r from-transparent via-white/8 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+      aria-hidden="true"
+    />
+
+    <span class="relative z-10 flex items-center gap-3">
+      {CustomIcon ? (
+        <CustomIcon className="size-4 shrink-0" aria-hidden="true" />
+      ) : isBehance ? (
+        <RiBehanceFill className="size-4 shrink-0" aria-hidden="true" />
+      ) : null}
+
+      <span>{text}</span>
+    </span>
+
+    <span class:list={arrowClasses} aria-hidden="true">
+      <RiArrowRightLine className="size-4.5" />
+    </span>
+  </button>
+)}

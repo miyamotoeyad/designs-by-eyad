@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import { IconCalendarTime } from "@tabler/icons-react";
+import { IconCalendarTime, IconArrowUpRight } from "@tabler/icons-react";
 import { getNotionFileUrl, type NotionProps } from "@/types/notionType";
 
 interface Props extends NotionProps {
@@ -10,11 +10,11 @@ interface Props extends NotionProps {
 
 const { post, isFeatured = false, index } = Astro.props;
 
-const title = post.properties.Name.title[0]?.plain_text ?? "Untitled Post";
-const slug = post.properties.Slug.rich_text[0]?.plain_text;
-const subtitle = post.properties.Subtitle.rich_text[0]?.plain_text;
-const category = post.properties.Category.select?.name;
-const date = post.properties.Publication.date?.start;
+const title = post.properties.Name?.title?.[0]?.plain_text ?? "Untitled Post";
+const slug = post.properties.Slug?.rich_text?.[0]?.plain_text;
+const subtitle = post.properties.Subtitle?.rich_text?.[0]?.plain_text;
+const category = post.properties.Category?.select?.name;
+const date = post.properties.Publication?.date?.start;
 
 const imageUrl = post.properties.Thumbnail?.files?.[0]
   ? getNotionFileUrl(post.properties.Thumbnail.files[0])
@@ -27,82 +27,142 @@ const formattedDate = date
       day: "numeric",
     })
   : null;
+
+const href = slug ? `/blog/${slug}` : "/blog";
 ---
 
 <a
-  href={`/blog/${slug}`}
-  class="group relative flex flex-col h-full rounded-[2rem] overflow-hidden border border-white/[0.05] bg-neutral-900/30 hover:border-primary/30 transition-all duration-500 hover:-translate-y-1 will-change-transform"
+  href={href}
+  class:list={[
+    "blog-card group relative flex h-full min-w-0 overflow-hidden rounded-3xl border border-white/[0.07] bg-neutral-900/50 transition-all duration-500 hover:border-primary/30",
+    isFeatured ? "flex-col lg:flex-row lg:items-stretch" : "flex-col",
+  ]}
 >
-  {/* Thumbnail with fixed aspect ratio to prevent CLS */}
-  <div class="relative w-full aspect-[16/10] overflow-hidden bg-neutral-950">
+  <!-- IMAGE -->
+  <div
+    class:list={[
+      "blog-card-image relative overflow-hidden bg-neutral-950",
+      isFeatured
+        ? "aspect-[16/10] lg:aspect-auto lg:w-[58%] lg:min-h-[440px]"
+        : "aspect-[16/10] w-full",
+    ]}
+  >
     <Image
-      class="w-full h-full object-cover grayscale-[0.5] group-hover:grayscale-0 transition-all duration-700 ease-out group-hover:scale-105"
+      class="h-full w-full object-cover transition-all duration-700 ease-out group-hover:scale-[1.04]"
       alt={title}
       src={imageUrl}
-      width={700}
-      height={438}
+      width={isFeatured ? 1200 : 700}
+      height={isFeatured ? 800 : 438}
       loading={index < 2 ? "eager" : "lazy"}
       fetchpriority={index < 2 ? "high" : "low"}
-      quality={80}
+      quality={85}
     />
 
-    {/* Category Badge - Floating */}
-    {
-      category && (
-        <div class="absolute top-4 left-4 bg-black/50 backdrop-blur-md border border-white/10 text-primary px-3 py-1 font-mono text-[9px] uppercase tracking-widest rounded-full">
-          {category}
-        </div>
-      )
-    }
+    <!-- IMAGE OVERLAY -->
+    <div class="pointer-events-none absolute inset-0 bg-black/10 transition-colors duration-500 group-hover:bg-black/0"></div>
+
+    <!-- CATEGORY -->
+    {category && (
+      <div class="absolute left-5 top-5 rounded-full border border-white/15 bg-black/55 px-4 py-2 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-primary backdrop-blur-xl">
+        {category}
+      </div>
+    )}
+
+    <!-- FEATURED LABEL -->
+    {isFeatured && (
+      <div class="absolute bottom-5 left-5 flex items-center gap-2 rounded-full border border-white/15 bg-black/55 px-4 py-2 backdrop-blur-xl">
+        <span class="size-1.5 rounded-full bg-primary"></span>
+        <span class="font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-white">
+          Featured Article
+        </span>
+      </div>
+    )}
   </div>
 
-  {/* Content */}
-  <div class="flex flex-col p-8 grow gap-4">
-    <div class="flex flex-col gap-3">
-      {
-        formattedDate && (
-          <div class="flex items-center gap-2 text-white/20 text-[9px] font-mono uppercase tracking-[0.2em]">
-            <IconCalendarTime size={12} />
-            {formattedDate}
+  <!-- CONTENT -->
+  <div
+    class:list={[
+      "relative flex flex-1 flex-col justify-between",
+      isFeatured ? "gap-8 p-6 sm:p-9 lg:p-10 xl:p-12" : "gap-6 p-6 sm:p-7",
+    ]}
+  >
+    <div>
+      <!-- ARTICLE META -->
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+        {formattedDate && (
+          <div class="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.14em] text-white/35">
+            <IconCalendarTime size={14} stroke={1.5} />
+            <time datetime={date}>{formattedDate}</time>
           </div>
-        )
-      }
+        )}
 
+        {category && <span class="h-1 w-1 rounded-full bg-primary/70"></span>}
+
+        {category && (
+          <span class="font-mono text-[9px] uppercase tracking-[0.14em] text-white/35">
+            {category}
+          </span>
+        )}
+      </div>
+
+      <!-- TITLE -->
       <h2
-        class={`font-bebas uppercase leading-[0.9] text-white group-hover:text-primary transition-colors ${isFeatured ? "text-4xl" : "text-2xl"}`}
+        class:list={[
+          "mt-6 font-bebas uppercase leading-[0.9] tracking-wide text-white transition-colors duration-300 group-hover:text-primary",
+          isFeatured
+            ? "text-4xl sm:text-5xl lg:text-6xl xl:text-7xl"
+            : "text-3xl sm:text-4xl",
+        ]}
       >
         {title}
       </h2>
-    </div>
 
-    {
-      subtitle && (
-        <p class="text-white/40 text-[13px] leading-relaxed line-clamp-2 font-sans">
+      <!-- SUBTITLE -->
+      {subtitle && (
+        <p
+          class:list={[
+            "mt-5 font-sans leading-7 text-white/45",
+            isFeatured
+              ? "max-w-lg text-sm sm:text-base sm:leading-8"
+              : "line-clamp-3 text-xs sm:text-[13px]",
+          ]}
+        >
           {subtitle}
         </p>
-      )
-    }
+      )}
+    </div>
 
-    <div
-      class="mt-auto pt-6 flex items-center justify-between border-t border-white/5"
-    >
-      <span
-        class="text-[9px] font-mono uppercase tracking-[0.2em] text-white/30 group-hover:text-primary transition-colors"
-      >
-        Read Entry
+    <!-- FOOTER -->
+    <div class="flex items-center justify-between gap-4 border-t border-white/10 pt-5">
+      <span class="font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-white/40 transition-colors group-hover:text-primary">
+        Read Article
       </span>
-      <div
-        class="w-6 h-6 rounded-full border border-white/10 flex items-center justify-center text-white/20 group-hover:border-primary group-hover:text-primary transition-colors"
+
+      <span
+        class:list={[
+          "grid shrink-0 place-items-center rounded-full border border-white/10 text-white/50 transition-all duration-300 group-hover:border-primary group-hover:bg-primary group-hover:text-black",
+          isFeatured ? "size-12" : "size-9",
+        ]}
       >
-        <svg
-          width="10"
-          height="10"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"></path></svg
-        >
-      </div>
+        <IconArrowUpRight size={isFeatured ? 21 : 17} stroke={1.7} />
+      </span>
     </div>
   </div>
 </a>
+
+<style>
+  .blog-card {
+    isolation: isolate;
+  }
+
+  .blog-card-image img {
+    display: block;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .blog-card,
+    .blog-card * {
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>

@@ -5,151 +5,224 @@ import Layout from "@/layouts/Layout.astro";
 import { useTranslations } from "@/utils/i18n";
 import ToolsTabs from "@/components/Services/ToolsTabs.astro";
 import PricingSection from "@/components/Pricing/PricingSection.astro";
+import { RiArrowDownLine } from "@remixicon/react";
 
 const t = useTranslations(Astro.currentLocale);
+
+const serviceIndex = [
+  {
+    number: "01",
+    label: "Brand Identity",
+    detail: "Strategy & visual systems",
+  },
+  { number: "02", label: "Social Media", detail: "Content & communication" },
+  { number: "03", label: "Digital Design", detail: "UI/UX & web experiences" },
+];
 ---
 
 <Layout
   title="Services | Brand Identity & Social Media Design — Designs By Eyad"
   description="Offering graphic design services in Aswan, Egypt, including brand identity and social media design. Let's work together to transform your brand's visual communication."
 >
-  <main class="relative min-h-screen overflow-x-hidden">
-    <!-- ══════════════════════════════════════════
-         § 1  HERO
-    ══════════════════════════════════════════ -->
-    <section class="max-w-7xl mx-auto px-6 pt-40 pb-28">
-      <!-- Eyebrow -->
-      <p
-        class="font-mono text-[11px] tracking-[0.25em] uppercase text-white/30 mb-10"
-      >
-        What I Deliver
-      </p>
-
-      <!-- Split-stroke headline — the signature element -->
-      <h1
-        class="heading-1 mb-16"
-      >
-        <!-- "Crafting" — solid white -->
-        <span class="block text-white">Crafting</span>
-        <!-- Translation key — yellow stroke, no fill -->
-        <span
-          class="block"
-          style="-webkit-text-stroke: 2px #e5fe00; color: transparent;"
-        >
-          {t("ServicesPage.title")}
-        </span>
-      </h1>
-
-      <!-- Sub-line + scroll hint row -->
-      <div
-        class="flex flex-col md:flex-row md:items-end justify-between gap-8 border-t border-white/5 pt-10"
-      >
-        <p class="text-white/40 text-base leading-relaxed max-w-sm">
-          Brand identity, social media, UI/UX, and web — built for businesses
-          that want to be remembered.
+  <main class="relative min-h-screen overflow-x-clip bg-dark text-white">
+    <!-- HERO -->
+    <section class="relative mx-auto max-w-7xl px-5 pb-24 pt-32 sm:px-8 sm:pb-32 sm:pt-40 lg:px-10 lg:pb-36">
+      <div class="flex items-center gap-3">
+        <span class="size-2 rounded-full bg-primary"></span>
+        <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-white/45">
+          What I Deliver
         </p>
-        <div class="flex items-center gap-3 text-white/20 shrink-0">
-          <span class="text-[10px] font-mono uppercase tracking-[0.2em]"
-            >Scroll to explore</span
+        <span class="h-px w-10 bg-primary/50"></span>
+        <span class="font-mono text-[10px] text-white/25">01 — 04</span>
+      </div>
+
+      <div class="mt-12 grid gap-12 lg:grid-cols-[1fr_auto] lg:items-end">
+        <div>
+          <h1 class="max-w-5xl font-bebas text-[clamp(4.5rem,11vw,10rem)] uppercase leading-[0.78] tracking-tight">
+            <span class="block text-white">Creative</span>
+            <span class="block text-primary">
+              Solutions<span class="text-white/30">.</span>
+            </span>
+            <span class="services-outline block">
+              {t("ServicesPage.title")}
+            </span>
+          </h1>
+        </div>
+
+        <div class="max-w-sm lg:pb-2">
+          <p class="text-sm leading-8 text-white/45 sm:text-base">
+            I help businesses build a recognizable presence through thoughtful
+            design, strategic branding, and modern digital experiences.
+          </p>
+
+          <a
+            href="#services"
+            class="group mt-8 inline-flex items-center gap-4 rounded-full border border-white/10 bg-white/3 py-3 pl-5 pr-3 text-[10px] font-bold uppercase tracking-[0.15em] text-white/70 transition-all hover:border-primary/40 hover:text-primary"
           >
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 16 16"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M8 2v12M3 9l5 5 5-5"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"></path>
-          </svg>
+            Explore my services
+            <span class="grid size-9 place-items-center rounded-full bg-primary text-black transition-transform group-hover:translate-y-1">
+              <RiArrowDownLine />
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- HERO FOOTER -->
+      <div class="mt-20 grid gap-6 border-t border-white/10 pt-6 sm:grid-cols-3">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-white/25">
+            Expertise
+          </span>
+          <p class="mt-2 text-xs font-semibold text-white/65">
+            Design · Branding · Development
+          </p>
+        </div>
+
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-white/25">
+            Based in
+          </span>
+          <p class="mt-2 text-xs font-semibold text-white/65">
+            Aswan, Egypt · Working Worldwide
+          </p>
+        </div>
+
+        <div class="sm:text-right">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-white/25">
+            Approach
+          </span>
+          <p class="mt-2 text-xs font-semibold text-white/65">
+            Thoughtful by design.
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- ══════════════════════════════════════════
-         § 2  SERVICES CARDS
-    ══════════════════════════════════════════ -->
-    <section class="border-t border-white/5 bg-neutral-900/20">
-      <div class="max-w-7xl mx-auto px-6 py-24">
+    <!-- SERVICES -->
+    <section
+      id="services"
+      class="scroll-mt-24 border-y border-white/[0.07] bg-neutral-900/30"
+    >
+      <div class="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-28 lg:px-10">
+        <div class="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <div class="mb-5 flex items-center gap-3">
+              <span class="size-2 rounded-full bg-primary"></span>
+              <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
+                What I Do
+              </span>
+            </div>
+
+            <h2 class="font-bebas text-5xl uppercase leading-[0.85] sm:text-7xl lg:text-8xl">
+              Services built
+              <br />
+              <span class="text-primary">around your vision.</span>
+            </h2>
+          </div>
+
+          <p class="max-w-xs text-sm leading-7 text-white/40 md:text-right">
+            From the first idea to the final result, every detail has a purpose.
+          </p>
+        </div>
+
         <ServicesCards />
       </div>
     </section>
 
-    <!-- ══════════════════════════════════════════
-         § 3  INDUSTRIES / BRAND FIELDS
-    ══════════════════════════════════════════ -->
-    <section class="border-t border-white/5">
-      <div class="max-w-7xl mx-auto px-6 py-28">
-        <!-- Two-col header -->
-        <div
-          class="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-8 items-end mb-16 pb-8 border-b border-white/5"
-        >
-          <h2
-            class="font-bebas uppercase leading-[0.88] tracking-[-0.01em]"
-            style="font-size: clamp(40px, 6vw, 80px);"
-          >
-            Industries<br />
-            <span class="text-primary">I Serve</span>
-          </h2>
-          <p
-            class="text-[14px] text-white/35 leading-relaxed max-w-65 md:text-right pb-1"
-          >
-            From tech startups to heritage brands — visual languages built to
-            last.
-          </p>
+    <!-- INDUSTRIES -->
+    <section
+      id="industries"
+      class="scroll-mt-24 border-b border-white/[0.07] py-24 sm:py-28"
+    >
+      <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div class="grid gap-8 border-b border-white/10 pb-10 md:grid-cols-[1fr_0.55fr] md:items-end">
+          <div>
+            <div class="mb-5 flex items-center gap-3">
+              <span class="size-2 rounded-full bg-primary"></span>
+              <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
+                Industries & Expertise
+              </span>
+            </div>
+
+            <h2 class="font-bebas text-6xl uppercase leading-[0.82] sm:text-8xl lg:text-9xl">
+              Different fields<span class="text-primary">.</span>
+              <span class="block text-white/30">One vision.</span>
+            </h2>
+          </div>
+
+          <div class="md:pb-2">
+            <span class="font-mono text-[10px] uppercase tracking-widest text-white/25">
+              Versatility meets consistency
+            </span>
+
+            <p class="mt-4 max-w-sm text-sm leading-8 text-white/45">
+              From technology startups to heritage brands, I adapt each visual
+              language to the audience, personality, and goals of the business.
+            </p>
+          </div>
         </div>
       </div>
-      <BrandFields />
+
+      <div class="mt-10">
+        <BrandFields />
+      </div>
     </section>
 
-    <!-- ══════════════════════════════════════════
-         § 4  TOOLS & STACK
-    ══════════════════════════════════════════ -->
+    <!-- TOOLS -->
     <section
-      class="max-w-7xl mx-auto px-6 py-28 border-t border-white/5"
+      id="tools"
+      class="scroll-mt-24 border-b border-white/[0.07] py-24 sm:py-28"
     >
-      <ToolsTabs />
+      <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div class="mb-14 grid gap-8 md:grid-cols-[1fr_0.55fr] md:items-end">
+          <div>
+            <div class="mb-5 flex items-center gap-3">
+              <span class="size-2 rounded-full bg-primary"></span>
+              <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
+                Creative Toolkit
+              </span>
+            </div>
+
+            <h2 class="font-bebas text-6xl uppercase leading-[0.85] sm:text-8xl">
+              The tools
+              <br />
+              <span class="text-primary">behind the work.</span>
+            </h2>
+          </div>
+
+          <p class="max-w-sm text-sm leading-8 text-white/40 md:pb-1">
+            A carefully selected toolkit for creating, developing, and
+            delivering ideas with precision.
+          </p>
+        </div>
+
+        <ToolsTabs />
+      </div>
     </section>
 
-    <PricingSection />
+    <!-- PRICING -->
+    <section id="pricing" class="scroll-mt-24">
+      <PricingSection />
+    </section>
   </main>
 </Layout>
 
 <style>
-  @media (prefers-reduced-motion: no-preference) {
-    [data-reveal] {
-      opacity: 0;
-      transform: translateY(20px);
-      transition:
-        opacity 0.55s ease,
-        transform 0.55s ease;
+  .services-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--color-primary, #e5fe00);
+    transition: color 250ms ease;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .services-outline:hover {
+      color: var(--color-primary, #e5fe00);
     }
-    [data-reveal].is-visible {
-      opacity: 1;
-      transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .services-outline {
+      transition: none;
     }
   }
 </style>
-
-<script>
-  const els = document.querySelectorAll("section");
-  const io = new IntersectionObserver(
-    (entries) =>
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.setAttribute("data-reveal", "");
-          e.target.classList.add("is-visible");
-          io.unobserve(e.target);
-        }
-      }),
-    { threshold: 0.08 },
-  );
-  els.forEach((el) => {
-    el.setAttribute("data-reveal", "");
-    io.observe(el);
-  });
-</script>

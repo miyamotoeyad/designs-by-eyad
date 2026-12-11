@@ -10,17 +10,15 @@ import TestimonialSlider from "@/components/Services/TestimonialSlider.astro";
 import { Image } from "astro:assets";
 import { useTranslations } from "@/utils/i18n";
 
-// 1. Statically import assets to enable Astro's build-time optimization.
-// Note: Adjust the import paths if these live inside src/assets instead of public/
 import upworkLogo from "/public/Imgs/freelancer/upwork.svg";
 import freelancerLogo from "/public/Imgs/freelancer/freelancer.svg";
 import khamsatLogo from "/public/Imgs/freelancer/khamsat.svg";
 import mostaqlLogo from "/public/Imgs/freelancer/mostaql.svg";
 import nafezlyLogo from "/public/Imgs/freelancer/nafzly.svg";
+import PrimaryBtn from "@/components/Buttons/PrimaryBtn.astro";
 
 const t = useTranslations(Astro.currentLocale);
 
-// 2. Strict type definition to avoid implicit 'any'
 interface Platform {
   href: string;
   src: ImageMetadata;
@@ -28,11 +26,27 @@ interface Platform {
 }
 
 const platforms: Platform[] = [
-  { href: "https://www.upwork.com/freelancers/~0121088ad77b5fc2ac", src: upworkLogo, alt: "Upwork" },
-  { href: "https://www.freelancer.com/u/eyadartist", src: freelancerLogo, alt: "Freelancer" },
-  { href: "https://khamsat.com/user/eyad_farah", src: khamsatLogo, alt: "Khamsat" },
+  {
+    href: "https://www.upwork.com/freelancers/~0121088ad77b5fc2ac",
+    src: upworkLogo,
+    alt: "Upwork",
+  },
+  {
+    href: "https://www.freelancer.com/u/eyadartist",
+    src: freelancerLogo,
+    alt: "Freelancer",
+  },
+  {
+    href: "https://khamsat.com/user/eyad_farah",
+    src: khamsatLogo,
+    alt: "Khamsat",
+  },
   { href: "https://mostaql.com/u/eyadfarah", src: mostaqlLogo, alt: "Mostaql" },
-  { href: "https://nafezly.com/u/eyadkhfarah/portfolio", src: nafezlyLogo, alt: "Nafezly" },
+  {
+    href: "https://nafezly.com/u/eyadkhfarah/portfolio",
+    src: nafezlyLogo,
+    alt: "Nafezly",
+  },
 ];
 
 const ticker: string[] = [
@@ -51,205 +65,304 @@ const ticker: string[] = [
   title="Designs By Eyad — Graphic Design & Brand Identity"
   description="High-impact brand identity, social media design, and visual communication built for businesses that want to be remembered."
 >
-  <main class="relative min-h-screen overflow-x-hidden">
-    <!-- ══════════════════════════════════════════
-         § 1  HERO
-    ══════════════════════════════════════════ -->
-    <section class="max-w-7xl mx-auto px-6 pt-36 pb-16">
+  <main id="top" class="relative min-h-screen overflow-hidden">
+    <!-- HERO -->
+    <section class="relative mx-auto max-w-7xl px-5 pb-16 pt-28 sm:px-8 md:pb-24 md:pt-36 lg:px-10">
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -top-20 left-1/2 -z-10 h-96 w-full max-w-4xl -translate-x-1/2 rounded-full bg-primary/[0.07] blur-[130px]"
+      ></div>
+
       <BentoGrid />
     </section>
 
-    <!-- ══════════════════════════════════════════
-         TICKER — kinetic identity strip
-    ══════════════════════════════════════════ -->
+    <!-- MOVING SKILLS STRIP -->
     <div
-      class="border-y border-white/5 bg-neutral-900/40 py-5 overflow-hidden"
+      class="overflow-hidden border-y border-white/[0.07] bg-neutral-900/40 py-5"
       aria-hidden="true"
     >
-      <div class="ticker-track flex gap-16 w-max">
-        {
-          [...ticker, ...ticker].map((word) => (
-            <span class="flex items-center gap-16 shrink-0">
-              <span class="font-bebas text-2xl tracking-widest uppercase whitespace-nowrap text-white/20">
-                {word}
-              </span>
-              <span class="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
+      <div class="ticker-track flex w-max gap-12 md:gap-16">
+        {[...ticker, ...ticker].map((word) => (
+          <span class="flex shrink-0 items-center gap-12 md:gap-16">
+            <span class="whitespace-nowrap font-bebas text-2xl uppercase tracking-widest text-white/25 md:text-3xl">
+              {word}
             </span>
-          ))
-        }
+            <span class="h-2 w-2 shrink-0 rounded-full bg-primary/70"></span>
+          </span>
+        ))}
       </div>
     </div>
 
-    <!-- ══════════════════════════════════════════
-         § 2  SERVICES — dark band
-    ══════════════════════════════════════════ -->
-    <section class="bg-neutral-900/30 border-b border-white/5">
-      <div class="max-w-7xl mx-auto px-6 py-24">
-        <div class="flex items-end justify-between mb-14 pb-6 border-b border-white/5">
-          <h2
-            class="font-bebas uppercase leading-[0.88] tracking-[-0.01em] text-white"
-            style="font-size: clamp(44px, 7vw, 88px);"
-          >
-            My <span class="text-primary">Services</span>
-          </h2>
-          <p class="text-[13px] text-white/30 leading-relaxed max-w-55 text-right hidden md:block">
-            Tailored visual frameworks, crafted from scratch.
+    <!-- SERVICES -->
+    <section class="relative border-b border-white/6 bg-neutral-900/30">
+      <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 md:py-28 lg:px-10">
+        <header class="section-heading">
+          <div class="section-heading-main">
+            <div class="section-eyebrow">
+              <span class="section-eyebrow-line"></span>
+              <span>01 / What I do</span>
+            </div>
+
+            <h2 class="section-title">
+              Creative <span class="title-outline">Services.</span>
+            </h2>
+          </div>
+
+          <p class="section-description">
+            From the first idea to the final experience, I build visual
+            solutions that help businesses communicate with purpose.
           </p>
-        </div>
+        </header>
 
         <ServicesCards />
 
-        <div class="mt-14 flex justify-end">
-          <a
-            href="/services"
-            class="group inline-flex items-center gap-3 text-[11px] font-black uppercase tracking-[0.2em] text-white/30 hover:text-primary transition-colors duration-200"
-          >
-            All services
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-              <path d="M2 7H12M12 7L7 2M12 7L7 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
-            </svg>
-          </a>
+        <div class="mt-12 flex justify-end">
+          <PrimaryBtn
+            link="/services"
+            text="Explore all services"
+            className="group"
+          />
         </div>
       </div>
     </section>
 
-    <!-- ══════════════════════════════════════════
-         § 3  SELECTED WORKS — black, full weight
-    ══════════════════════════════════════════ -->
-    <section class="border-b border-white/5">
-      <div class="max-w-7xl mx-auto px-6 py-24">
-        <div class="flex items-baseline justify-between mb-14 pb-6 border-b border-white/5">
-          <h2
-            class="font-bebas uppercase leading-[0.88] tracking-[-0.01em] text-white"
-            style="font-size: clamp(44px, 7vw, 88px);"
-          >
-            Selected <span class="text-primary">Works</span>
-          </h2>
-          <a
-            href="/portfolio"
-            class="group inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.2em] text-white/25 hover:text-primary transition-colors duration-200 md:flex"
-          >
-            Full portfolio
-            <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-              <path d="M2 7H12M12 7L7 2M12 7L7 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
-            </svg>
-          </a>
-        </div>
+    <!-- SELECTED WORKS -->
+    <section class="border-b border-white/6">
+      <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 md:py-28 lg:px-10">
+        <header class="section-heading">
+          <div class="section-heading-main">
+            <div class="section-eyebrow">
+              <span class="section-eyebrow-line"></span>
+              <span>02 / Selected projects</span>
+            </div>
+
+            <h2 class="section-title">
+              Made to <span class="title-outline">Stand Out.</span>
+            </h2>
+          </div>
+
+          <div class="section-heading-aside">
+            <p class="section-description">
+              A selection of identities and digital experiences shaped through
+              strategy, creativity, and attention to detail.
+            </p>
+
+            <a
+              href="/portfolio"
+              class="group inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.15em] text-primary transition-colors hover:text-white"
+            >
+              View full portfolio
+              <span class="transition-transform duration-300 group-hover:translate-x-1">
+                ↗
+              </span>
+            </a>
+          </div>
+        </header>
 
         <ProtImages />
       </div>
     </section>
 
-    <!-- ══════════════════════════════════════════
-         § 4  PHILOSOPHY — asymmetric, sticky col
-    ══════════════════════════════════════════ -->
-    <section class="bg-neutral-900/20 border-b border-white/5">
-      <div class="max-w-7xl mx-auto px-6 py-24 grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
-        <div class="lg:col-span-3 lg:sticky lg:top-32 flex flex-col gap-4">
-          <p class="font-mono text-[10px] tracking-[0.3em] uppercase text-white/25">
-            The Philosophy
-          </p>
-          <h2
-            class="font-bebas uppercase leading-[0.88] tracking-[-0.01em] text-white"
-            style="font-size: clamp(36px, 4vw, 56px);"
-          >
-            {t("AboutPage.title")}
+    <!-- PHILOSOPHY -->
+    <section class="border-b border-white/6 bg-neutral-900/20">
+      <div class="mx-auto grid max-w-7xl grid-cols-1 items-start gap-12 px-5 py-20 sm:px-8 md:py-28 lg:grid-cols-12 lg:gap-16 lg:px-10">
+        <div class="lg:sticky lg:top-32 lg:col-span-4">
+          <div class="section-eyebrow mb-6">
+            <span class="section-eyebrow-line"></span>
+            <span>03 / The philosophy</span>
+          </div>
+
+          <h2 class="section-title section-title-small">
+            Design with
+            <span class="title-outline">Purpose.</span>
           </h2>
-          <div class="w-8 h-0.5 bg-primary"></div>
-          <a
-            href="/about"
-            class="mt-4 text-[10px] font-black uppercase tracking-[0.2em] text-white/20 hover:text-primary transition-colors duration-200"
-          >
-            Full story →
-          </a>
+
+          <p class="mt-6 max-w-xs text-sm leading-7 text-white/40">
+            Good design is more than appearance. It's about meaning, connection,
+            and the story behind every detail.
+          </p>
+
+          <PrimaryBtn link="/about" text="Discover my story" className="mt-4" />
         </div>
 
-        <div class="lg:col-span-9">
+        <div class="lg:col-span-8">
           <MissionVision />
         </div>
       </div>
     </section>
 
-    <!-- ══════════════════════════════════════════
-         § 5  INDUSTRIES — full bleed (no max-w)
-    ══════════════════════════════════════════ -->
-    <section class="border-b border-white/5 py-24">
-      <div class="max-w-7xl mx-auto px-6 mb-14 pb-6 border-b border-white/5">
-        <div class="flex items-end justify-between">
-          <h2
-            class="font-bebas uppercase leading-[0.88] tracking-[-0.01em] text-white"
-            style="font-size: clamp(44px, 7vw, 88px);"
-          >
-            Industries <span class="text-primary">I Serve</span>
-          </h2>
-          <p class="text-[13px] text-white/30 leading-relaxed max-w-50 text-right hidden md:block">
-            Visual languages built for diverse sectors.
+    <!-- INDUSTRIES -->
+    <section class="border-b border-white/6 py-20 md:py-28">
+      <div class="mx-auto mb-14 max-w-7xl px-5 sm:px-8 lg:px-10">
+        <header class="section-heading">
+          <div class="section-heading-main">
+            <div class="section-eyebrow">
+              <span class="section-eyebrow-line"></span>
+              <span>04 / Areas of expertise</span>
+            </div>
+
+            <h2 class="section-title">
+              Different Fields.
+              <span class="title-outline">One Vision.</span>
+            </h2>
+          </div>
+
+          <p class="section-description">
+            Every industry has its own language. I create visual identities that
+            speak to the right audience.
           </p>
-        </div>
+        </header>
       </div>
+
       <BrandFields />
     </section>
 
-    <!-- ══════════════════════════════════════════
-         § 6  TESTIMONIALS — raw, no card box
-    ══════════════════════════════════════════ -->
-    <section class="border-b border-white/5 py-24">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="flex items-end justify-between mb-14 pb-6 border-b border-white/5">
-          <h2
-            class="font-bebas uppercase leading-[0.88] tracking-[-0.01em] text-white"
-            style="font-size: clamp(44px, 7vw, 88px);"
-          >
-            {t("H2.MyClients")}
-          </h2>
-          <p class="text-[13px] text-white/30 leading-relaxed max-w-50 text-right hidden md:block">
-            Words from people I've worked with.
+    <!-- TESTIMONIALS -->
+    <section class="border-b border-white/6 py-20 md:py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <header class="section-heading">
+          <div class="section-heading-main">
+            <div class="section-eyebrow">
+              <span class="section-eyebrow-line"></span>
+              <span>05 / Client feedback</span>
+            </div>
+
+            <h2 class="section-title">
+              Words That
+              <span class="title-outline">Matter.</span>
+            </h2>
+          </div>
+
+          <p class="section-description">
+            Every collaboration is a shared journey. Here's what some of the
+            people I've worked with have to say.
           </p>
-        </div>
+        </header>
+
         <TestimonialSlider />
       </div>
     </section>
 
-    <!-- ══════════════════════════════════════════
-         § 7  PLATFORMS — minimal horizontal row
-    ══════════════════════════════════════════ -->
-    <section class="py-20">
-      <div class="max-w-7xl mx-auto px-6">
-        <p class="font-mono text-[10px] tracking-[0.3em] uppercase text-white/20 text-center mb-12">
-          {t("H2.FREELANCE")} — Available on trusted platforms
-        </p>
+    <!-- FREELANCE PLATFORMS -->
+    <section class="relative overflow-hidden py-20 md:py-24">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div class="mb-12 text-center">
+          <div class="section-eyebrow justify-center">
+            <span class="section-eyebrow-line"></span>
+            <span>06 / Find me online</span>
+            <span class="section-eyebrow-line"></span>
+          </div>
 
-        <div class="flex flex-wrap justify-center items-center gap-x-14 gap-y-8">
-          {
-            platforms.map((p) => (
-              <a
-                href={p.href}
-                aria-label={p.alt}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="group transition-transform duration-300 hover:-translate-y-0.5"
-              >
-                <Image
-                  alt={p.alt}
-                  src={p.src}
-                  width={120}
-                  height={40}
-                  loading="lazy"
-                  decoding="async"
-                  class="h-6 w-auto object-contain opacity-20 grayscale group-hover:opacity-80 group-hover:grayscale-0 transition-all duration-300"
-                  />
-              </a>
-            ))
-          }
+          <h2 class="heading-2 mt-5 uppercase tracking-wide text-white md:text-5xl">
+            Available on
+            <span class="text-primary">trusted platforms.</span>
+          </h2>
+
+          <p class="mx-auto mt-4 max-w-md text-sm leading-7 text-white/35">
+            {t("H2.FREELANCE")} — Connect with me through these platforms.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-x-10 gap-y-8 md:gap-x-16">
+          {platforms.map((p) => (
+            <a
+              href={p.href}
+              aria-label={p.alt}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex h-16 items-center justify-center rounded-2xl border border-white/6 bg-white/2 px-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/25 hover:bg-white/4"
+            >
+              <Image
+                alt={p.alt}
+                src={p.src}
+                width={120}
+                height={40}
+                loading="lazy"
+                decoding="async"
+                class="h-6 w-auto object-contain opacity-35 grayscale transition-all duration-300 group-hover:opacity-90 group-hover:grayscale-0"
+              />
+            </a>
+          ))}
         </div>
       </div>
     </section>
   </main>
 
   <style>
-    /* Ticker animation */
+    /* Section heading system */
+    .section-heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-bottom: 3.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgb(255 255 255 / 0.07);
+    }
+
+    .section-heading-main {
+      min-width: 0;
+    }
+
+    .section-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: rgb(255 255 255 / 0.35);
+      font-family: monospace;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+
+    .section-eyebrow-line {
+      display: block;
+      width: 1.75rem;
+      height: 1px;
+      flex-shrink: 0;
+      background: var(--color-primary);
+    }
+
+    .section-title {
+      margin-top: 1.25rem;
+      color: white;
+      font-family: var(--font-bebas, "Bebas Neue"), sans-serif;
+      font-size: clamp(3.25rem, 7.5vw, 6.5rem);
+      line-height: 0.86;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      text-wrap: balance;
+    }
+
+    .section-title-small {
+      font-size: clamp(3rem, 5vw, 5rem);
+    }
+
+    .title-outline {
+      color: transparent;
+      -webkit-text-stroke: 1.3px var(--color-primary);
+    }
+
+    .section-heading-aside {
+      display: flex;
+      max-width: 22rem;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.25rem;
+    }
+
+    .section-description {
+      max-width: 22rem;
+      color: rgb(255 255 255 / 0.4);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    /* Ticker */
     .ticker-track {
-      animation: ticker 28s linear infinite;
+      animation: ticker 30s linear infinite;
     }
 
     @keyframes ticker {
@@ -261,45 +374,34 @@ const ticker: string[] = [
       }
     }
 
+    @media (hover: hover) {
+      .ticker-track:hover {
+        animation-play-state: paused;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 1.25rem;
+        margin-bottom: 2.5rem;
+        padding-bottom: 1.5rem;
+      }
+
+      .section-description {
+        max-width: 32rem;
+      }
+
+      .section-heading-aside {
+        max-width: 100%;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .ticker-track {
         animation: none;
       }
     }
-
-    /* Scroll reveal */
-    @media (prefers-reduced-motion: no-preference) {
-      [data-reveal] {
-        opacity: 0;
-        transform: translateY(24px);
-        transition: opacity 0.6s ease, transform 0.6s ease;
-      }
-      [data-reveal].is-visible {
-        opacity: 1;
-        transform: none;
-      }
-    }
   </style>
-
-  <script>
-    // 4. Wrapped in astro:page-load for View Transitions compatibility
-    document.addEventListener("astro:page-load", () => {
-      const io = new IntersectionObserver(
-        (entries) =>
-          entries.forEach((e) => {
-            if (e.isIntersecting) {
-              e.target.setAttribute("data-reveal", "");
-              e.target.classList.add("is-visible");
-              io.unobserve(e.target);
-            }
-          }),
-        { threshold: 0.07 }
-      );
-
-      document.querySelectorAll("section").forEach((el) => {
-        el.setAttribute("data-reveal", "");
-        io.observe(el);
-      });
-    });
-  </script>
 </Layout>

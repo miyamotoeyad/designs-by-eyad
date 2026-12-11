@@ -1,10 +1,76 @@
 ---
 import Layout from "@/layouts/Layout.astro";
+import PrimaryBtn from "@/components/Buttons/PrimaryBtn.astro";
 ---
 
-<Layout title="Opps! Error 404">
-    <div class='text-center w-full grid place-items-center gap-6 my-20 lg:px-28 p-10'>
-        <h1 class="lg:text-[16em] md:text-[10rem] text-[5em] leading-none w-fit">404</h1>
-        <p>I guess you found the wrong page but don&apos;t worry my friend try to search something else</p>
-    </div>
+<Layout
+  title="404 — Page Not Found | Designs By Eyad"
+  description="The page you're looking for couldn't be found. Explore Designs By Eyad instead."
+>
+  <main
+    id="top"
+    class="relative grid min-h-[85svh] place-items-center overflow-hidden px-5 py-24 sm:px-8"
+  >
+    <!-- Ambient glow -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-96 w-full max-w-3xl -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/[0.07] blur-[120px]"
+    ></div>
+
+    <section class="mx-auto flex w-full max-w-3xl flex-col items-center text-center">
+      <!-- Eyebrow -->
+      <div class="mb-8 flex items-center gap-3">
+        <span class="h-px w-8 bg-primary"></span>
+        <span class="font-mono text-[10px] uppercase tracking-[0.25em] text-white/40">
+          Error — 404
+        </span>
+        <span class="h-px w-8 bg-primary"></span>
+      </div>
+
+      <!-- Main number -->
+      <h1
+        aria-label="404"
+        class="select-none font-bebas text-[clamp(10rem,35vw,22rem)] uppercase leading-[0.68] tracking-[-0.04em] text-white"
+      >
+        4
+        <span class="text-transparent [-webkit-text-stroke:2px_var(--color-primary)]">
+          0
+        </span>
+        4
+      </h1>
+
+      <!-- Message -->
+      <div class="mt-12 flex flex-col items-center gap-5">
+        <h2 class="font-bebas text-4xl uppercase leading-none tracking-wide text-white sm:text-5xl">
+          Looks like you're lost<span class="text-primary">.</span>
+        </h2>
+
+        <p class="max-w-md text-sm leading-7 text-white/45">
+          The page you're looking for doesn't exist or may have moved. No
+          worries — let's get you back on track.
+        </p>
+      </div>
+
+      <!-- Actions -->
+      <div class="mt-10 flex flex-col items-center gap-4 sm:flex-row">
+        <PrimaryBtn target={false} link="/" text="Back to Homepage" />
+
+        <a
+          href="/portfolio"
+          class="inline-flex items-center justify-center rounded-full border border-white/10 px-7 py-3 text-xs font-semibold uppercase tracking-wider text-white/65 transition-all duration-300 hover:border-primary/40 hover:bg-primary/[0.05] hover:text-primary"
+        >
+          Explore Portfolio
+        </a>
+      </div>
+
+      <!-- Footer detail -->
+      <div class="mt-20 flex items-center gap-3">
+        <span class="h-px w-8 bg-white/10"></span>
+        <span class="font-mono text-[9px] uppercase tracking-[0.2em] text-white/20">
+          Designs By Eyad
+        </span>
+        <span class="h-px w-8 bg-white/10"></span>
+      </div>
+    </section>
+  </main>
 </Layout>

@@ -1,0 +1,28 @@
+---
+interface Props {
+  title: string;
+  label?: string;
+  accent?: boolean;
+}
+
+const { title, label, accent = false } = Astro.props;
+---
+
+<div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+  <h3 class="text-lg font-bold tracking-tight text-white sm:text-xl">
+    {title}
+  </h3>
+
+  {label && (
+    <span
+      class:list={[
+        "rounded-full border px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.15em]",
+        accent
+          ? "border-primary/30 bg-primary/10 text-primary"
+          : "border-white/10 bg-white/3 text-neutral-400",
+      ]}
+    >
+      {label}
+    </span>
+  )}
+</div>

@@ -2,8 +2,14 @@
 import { cn } from "@/lib/utils";
 import PrimaryBtn from "../Buttons/PrimaryBtn.astro";
 import { baseInput } from "@/styles/baseInput";
-import { AstroidIcon, Check, CopyIcon } from "lucide-react";
+import { Check } from "lucide-react";
 import { RiNextjsLine } from "@remixicon/react";
+import { IconBrandAstro } from "@tabler/icons-react";
+
+import SectionHeading from "./SectionHeading.astro";
+import PriceRow from "./PriceRow.astro";
+import CardHeading from "./CardHeading.astro";
+import CopyPriceButton from "./CopyPriceButton.astro";
 
 import {
   socialPrices,
@@ -49,12 +55,30 @@ const quoteOptions = [
   })),
   ...astroPrices.map((x) => ({ ...x, category: "Astro Development" })),
   ...nextPrices.map((x) => ({ ...x, category: "Next.js Development" })),
-  ...additionalServices.map((x) => ({ ...x, category: "Additional Services" })),
+  ...additionalServices.map((x) => ({
+    ...x,
+    category: "Additional Services",
+  })),
   ...businessPackages.map((x) => ({
     name: x.name,
     min: x.price,
     category: "Business Packages",
   })),
+];
+
+const quickLinks = [
+  { number: "01", label: "Social Media", href: "#social" },
+  { number: "02", label: "Branding & Identity", href: "#branding" },
+  { number: "03", label: "Web Development", href: "#web" },
+  { number: "04", label: "Business Packages", href: "#business-packages" },
+];
+
+const navigationLinks = [
+  { label: "Social Media", href: "#social" },
+  { label: "Branding", href: "#branding" },
+  { label: "Web Development", href: "#web" },
+  { label: "Business", href: "#business-packages" },
+  { label: "Calculator", href: "#calculator" },
 ];
 ---
 
@@ -63,509 +87,519 @@ const quoteOptions = [
   data-quote-options={JSON.stringify(
     quoteOptions.map(({ name, min, category }) => ({ name, min, category })),
   )}
-  class="overflow-clip bg-dark text-white [--accent:var(--color-primary)] [--border:var(--color-border)] [--muted:var(--color-neutral-400)]"
+  class="relative overflow-clip bg-dark text-white"
 >
-  <div class="mx-auto w-full max-w-7xl px-6">
+  <div class="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
     <!-- HERO -->
-    <header class="animate-[fade-up_.8s_ease_both] pb-16 pt-24 sm:pb-20 sm:pt-36">
-      <h1 class="heading-1 mt-8">
-        Creative Solutions.
-        <br />
-        <span class="text-(--accent)">Transparent Pricing.</span>
-      </h1>
-
-      <p class="mt-7 max-w-2xl text-base leading-8 text-(--muted)">
-        From distinctive brand identities to creative social media designs and
-        modern web experiences, discover the right solution for your business.
-      </p>
-
-      <div class="mt-16 grid grid-cols-1 border-y border-(--border) sm:grid-cols-3">
-        {[
-          { number: "01", label: "Social Media Design", href: "#social" },
-          {
-            number: "02",
-            label: "Branding & Visual Identity",
-            href: "#branding",
-          },
-          { number: "03", label: "Web Development", href: "#web" },
-        ].map((item) => (
-          <a
-            href={item.href}
-            class="group flex items-center gap-4 border-b border-(--border) px-4 py-6 text-sm font-semibold transition-colors hover:text-(--accent) sm:border-b-0 sm:border-e sm:last:border-e-0"
-          >
-            <span class="text-xs text-(--accent)">{item.number}</span>
-            {item.label}
-            <span class="ms-auto text-(--muted) transition-transform group-hover:-translate-y-1 group-hover:translate-x-1">
-              ↗
+    <header class="relative pb-24 pt-28 sm:pb-32 sm:pt-36 lg:pb-36">
+      <div class="grid gap-12 lg:grid-cols-[1.35fr_.65fr] lg:items-end">
+        <div>
+          <div class="mb-8 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/3 px-4 py-2.5">
+            <span class="size-2 rounded-full bg-primary"></span>
+            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-neutral-300">
+              Pricing & Scope Guide
             </span>
-          </a>
-        ))}
+          </div>
+
+          <h1 class="hero-title max-w-5xl font-bebas text-[clamp(4.5rem,10vw,9.5rem)] uppercase leading-[0.78] tracking-tight text-white">
+            Creative
+            <br />
+            Solutions<span class="text-primary">.</span>
+            <br />
+            <span class="hero-outline">Clear Pricing.</span>
+          </h1>
+
+          <p class="mt-10 max-w-xl text-sm leading-8 text-neutral-400 sm:text-base">
+            Great design is an investment in how your business is seen. Explore
+            transparent starting prices, creative packages, and tailored digital
+            solutions built around your goals.
+          </p>
+        </div>
+
+        <!-- QUICK NAVIGATION -->
+        <aside class="rounded-3xl border border-white/10 bg-neutral-900/70 p-6 sm:p-7">
+          <div class="mb-6 flex items-center justify-between gap-3">
+            <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-neutral-400">
+              Explore Services
+            </span>
+
+            <span class="font-mono text-xs text-primary">01 — 04</span>
+          </div>
+
+          <div class="divide-y divide-white/10">
+            {quickLinks.map((item) => (
+              <a
+                href={item.href}
+                class="group flex items-center gap-4 py-5 text-sm font-semibold text-neutral-300 transition-colors hover:text-primary"
+              >
+                <span class="font-mono text-[11px] text-primary/70">
+                  {item.number}
+                </span>
+
+                <span>{item.label}</span>
+
+                <span class="ms-auto text-lg text-neutral-600 transition-all group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-primary">
+                  ↗
+                </span>
+              </a>
+            ))}
+          </div>
+        </aside>
+      </div>
+
+      <div class="mt-20 flex items-center gap-5 border-t border-white/10 pt-6">
+        <span class="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+          Designs By Eyad
+        </span>
+
+        <span class="h-px flex-1 bg-white/10"></span>
+
+        <span class="text-[10px] font-bold uppercase tracking-widest text-neutral-500">
+          Design · Branding · Development
+        </span>
       </div>
     </header>
 
-    <!-- NAVIGATION -->
+    <!-- STICKY NAVIGATION -->
     <nav
       aria-label="Pricing categories"
-      class="sticky top-24 z-20 flex gap-1 overflow-x-auto rounded-2xl border border-(--border) bg-neutral-900/95 p-1.5 backdrop-blur-xl"
+      class="sticky top-25 z-30 -mx-1 flex gap-2 overflow-x-auto rounded-full border border-white/10 bg-dark/95 p-2 shadow-xl backdrop-blur-xl"
     >
-      {[
-        { label: "Social Media", href: "#social" },
-        { label: "Branding", href: "#branding" },
-        { label: "Web Development", href: "#web" },
-        { label: "Business Packages", href: "#business-packages" },
-      ].map((item) => (
+      {navigationLinks.map((item) => (
         <a
           href={item.href}
-          class="nav-link shrink-0 rounded-lg px-4 py-3 text-xs font-semibold text-(--muted) transition-colors hover:bg-(--accent) hover:text-black"
+          class="nav-link shrink-0 rounded-full border border-transparent px-5 py-3 text-[10px] font-bold uppercase tracking-wider text-neutral-400 transition-colors hover:border-white/10 hover:bg-white/4 hover:text-white"
         >
           {item.label}
         </a>
       ))}
     </nav>
 
-    <!-- SOCIAL MEDIA -->
-    <section id="social" class="scroll-mt-24 border-b border-(--border) py-24">
-      <div class="mb-12">
-        <span class="text-[11px] font-bold tracking-[.13em] text-(--accent)">
-          01 / SOCIAL MEDIA
-        </span>
-        <h2 class="heading-2 mt-5">
-          Designs that <span class="text-(--accent)">get noticed.</span>
-        </h2>
-        <p class="mt-4 max-w-xl text-sm leading-7 text-(--muted)">
-          Creative visuals that make your brand stand out across every platform.
-        </p>
-      </div>
+    <!-- 01 SOCIAL MEDIA -->
+    <section
+      id="social"
+      class="scroll-mt-32 border-b border-white/10 py-24 sm:py-28"
+    >
+      <SectionHeading
+        number="01"
+        eyebrow="Social Media Design"
+        title="Designs that"
+        highlight="get noticed."
+        description="Sharp, platform-ready visuals crafted to keep your feed cohesive and scroll-stopping."
+      />
 
-      <div class="grid items-start gap-6 lg:grid-cols-[1fr_1.2fr]">
-        <!-- Individual prices -->
-        <div
-          class="glass-card p-6 sm:p-8 md:p-10"
-        >
-          <div class="mb-6 flex items-center justify-between gap-3">
-            <h3 class="text-lg font-bold">Individual Designs</h3>
-            <span class="text-[9px] font-bold tracking-widest text-(--muted)">
-              PER DESIGN
-            </span>
+      <div class="mt-12 grid items-start gap-6 lg:grid-cols-[1fr_1.25fr]">
+        <!-- INDIVIDUAL PRICES -->
+        <div class="rounded-3xl border border-white/10 bg-neutral-900/70 p-6 sm:p-8">
+          <CardHeading title="Individual Designs" label="PER DESIGN" />
+
+          <div class="divide-y divide-white/10">
+            {socialPrices.map((item) => {
+              const formatted = formatPrice(item.min, item.max);
+
+              return (
+                <PriceRow
+                  name={item.name}
+                  price={formatted}
+                  copyText={`${formatted} EGP`}
+                />
+              );
+            })}
           </div>
-
-          {socialPrices.map((item) => (
-            <div class="flex min-h-16 items-center gap-3 border-b border-(--border) py-3 last:border-0">
-              <span class="min-w-0 flex-1 text-xs leading-6 text-white/70">
-                {item.name}
-              </span>
-              <strong class="shrink-0 text-xs text-(--accent)">
-                {formatPrice(item.min, item.max)}
-                <small class="text-[10px] font-normal text-(--muted)">
-                  {" "}
-                  EGP
-                </small>
-              </strong>
-              <button
-                type="button"
-                class="copy-price flex items-center gap-3 rounded p-1 text-sm text-(--muted) transition-colors hover:text-(--accent)"
-                data-copy={`${formatPrice(item.min, item.max)} EGP`}
-                aria-label={`Copy ${item.name} price`}
-              >
-                <CopyIcon size={16} />
-              </button>
-            </div>
-          ))}
         </div>
 
-        <!-- Monthly packages -->
-        <div
-          class="glass-card p-6 sm:p-8 md:p-10"
-        >
-          <div class="mb-6 flex items-center justify-between gap-3">
-            <h3 class="text-lg font-bold">Monthly Packages</h3>
-            <span class="text-[9px] font-bold tracking-widest text-(--muted)">
-              MONTHLY
-            </span>
-          </div>
+        <!-- MONTHLY PACKAGES -->
+        <div class="rounded-3xl border border-white/10 bg-neutral-900/70 p-6 sm:p-8">
+          <CardHeading
+            title="Monthly Packages"
+            label="MONTHLY RETAINER"
+            accent
+          />
 
-          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div class="grid gap-4 sm:grid-cols-2">
             {socialPackages.map((pkg) => (
               <article
-                class:list={[
-                  "relative rounded-2xl border bg-neutral-900/70 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40",
-                  pkg.popular ? "border-(--accent)" : "border-(--border)",
-                ]}
-              >
-                {pkg.popular && (
-                  <span class="mb-3 inline-block rounded bg-(--accent) px-2 py-1 text-[9px] font-extrabold tracking-wider text-black">
-                    POPULAR
-                  </span>
+                class={cn(
+                  "flex flex-col justify-between rounded-3xl border p-6 transition-all duration-300 hover:-translate-y-1",
+                  pkg.popular
+                    ? "border-primary/60 bg-primary/5"
+                    : "border-white/10 bg-dark hover:border-white/25",
                 )}
-                <h4 class="text-base font-bold">{pkg.name}</h4>
-                <div class="my-4 text-2xl font-extrabold tracking-tight text-(--accent)">
-                  {formatPrice(pkg.price)}
-                  <small class="text-[10px] font-normal text-(--muted)">
-                    {" "}
-                    EGP
-                  </small>
+              >
+                <div>
+                  <div class="flex items-center justify-between gap-3">
+                    <h4 class="text-base font-bold text-white">{pkg.name}</h4>
+
+                    {pkg.popular && (
+                      <span class="rounded-full bg-primary px-3 py-1 text-[9px] font-black uppercase tracking-wider text-black">
+                        Popular
+                      </span>
+                    )}
+                  </div>
+
+                  <div class="my-6 rounded-2xl border border-white/10 bg-neutral-900 px-4 py-4">
+                    <span class="font-bebas text-4xl tracking-wide text-primary sm:text-5xl">
+                      {formatPrice(pkg.price)}
+                    </span>
+
+                    <span class="ml-2 text-[10px] font-bold uppercase tracking-wider text-neutral-400">
+                      EGP / MO
+                    </span>
+                  </div>
+
+                  <p class="text-xs leading-6 text-neutral-400">
+                    {pkg.features[0]}
+                  </p>
                 </div>
-                <p class="text-xs text-(--muted)">{pkg.features[0]}</p>
-                <button
-                  type="button"
-                  class="copy-price flex items-center gap-3 mt-5 text-xs text-(--muted) transition-colors hover:text-(--accent)"
-                  data-copy={`${pkg.price.toLocaleString("en-US")} EGP`}
-                >
-                  <CopyIcon size={16} /> Copy price
-                </button>
+
+                <CopyPriceButton
+                  value={`${pkg.price.toLocaleString("en-US")} EGP`}
+                  className="mt-6"
+                />
               </article>
             ))}
           </div>
 
-          <p class="mt-5 text-xs leading-6 text-(--muted)">
-            Monthly packages are for one brand and include two revision rounds.
+          <p class="mt-6 text-xs leading-6 text-neutral-500">
+            Monthly packages apply to a single brand and include two revision
+            rounds.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- BRANDING -->
+    <!-- 02 BRANDING -->
     <section
       id="branding"
-      class="scroll-mt-24 border-b border-(--border) py-24"
+      class="scroll-mt-32 border-b border-white/10 py-24 sm:py-28"
     >
-      <div class="mb-12">
-        <span class="text-[11px] font-bold tracking-[.13em] text-(--accent)">
-          02 / BRANDING
-        </span>
-        <h2 class="heading-2 mt-5">
-          Build a brand <span class="text-(--accent)">worth remembering.</span>
-        </h2>
-        <p class="mt-4 max-w-xl text-sm leading-7 text-(--muted)">
-          Strategic visual identities that communicate your business with
-          clarity and character.
-        </p>
+      <SectionHeading
+        number="02"
+        eyebrow="Branding & Identity"
+        title="Build a brand"
+        highlight="worth remembering."
+        description="Strategic visual identities that communicate your positioning with clarity and character."
+      />
+
+      <!-- BRANDING SERVICES -->
+      <div class="mt-12 rounded-3xl border border-white/10 bg-neutral-900/70 p-6 sm:p-8">
+        <CardHeading title="Branding Services" label="PROJECT BASED" />
+
+        <div class="divide-y divide-white/10">
+          {brandingPrices.map((item) => {
+            const formatted = formatPrice(item.min, item.max);
+
+            return (
+              <PriceRow
+                name={item.name}
+                price={formatted}
+                copyText={`${formatted} EGP`}
+              />
+            );
+          })}
+        </div>
       </div>
 
-      <div
-        class="glass-card p-6 sm:p-8 md:p-10"
-      >
-        <div class="mb-6 flex items-center justify-between">
-          <h3 class="text-lg font-bold">Branding Services</h3>
-          <span class="text-[9px] font-bold tracking-widest text-(--muted)">
-            PROJECT BASED
+      <!-- BRANDING PACKAGES -->
+      <div class="mb-8 mt-24 border-t border-white/10 pt-10">
+        <div class="mb-4 flex items-center gap-3">
+          <span class="size-2 rounded-full bg-primary"></span>
+          <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-primary">
+            Complete Identity Solutions
           </span>
         </div>
 
-        {brandingPrices.map((item) => (
-          <div class="flex min-h-16 items-center gap-3 border-b border-(--border) py-3 last:border-0">
-            <span class="min-w-0 flex-1 text-xs leading-6 text-white/70">
-              {item.name}
-            </span>
-            <strong class="shrink-0 text-xs text-(--accent)">
-              {formatPrice(item.min, item.max)}
-              <small class="text-[10px] font-normal text-(--muted)"> EGP</small>
-            </strong>
-            <button
-              type="button"
-              class="copy-price flex items-center gap-3 rounded p-1 text-sm text-(--muted) hover:text-(--accent)"
-              data-copy={`${formatPrice(item.min, item.max)} EGP`}
-              aria-label={`Copy ${item.name} price`}
-            >
-              <CopyIcon size={16} />
-            </button>
-          </div>
-        ))}
-      </div>
-
-      <div class="mb-8 mt-20">
-        <span class="text-[11px] font-bold tracking-[.13em] text-(--accent)">
-          BRANDING PACKAGES
-        </span>
-        <h3 class="heading-3 mt-4">
-          Find your brand's <span class="text-(--accent)">identity.</span>
+        <h3 class="max-w-3xl font-bebas text-5xl uppercase leading-[0.9] text-white sm:text-6xl lg:text-7xl">
+          More than a logo.
+          <span class="block text-primary">A complete identity.</span>
         </h3>
       </div>
 
-      <div class="grid gap-4 sm:grid-cols-2">
+      <div class="grid gap-5 sm:grid-cols-2">
         {brandingPackages.map((pkg) => (
           <article
-            class:list={[
-              "glass-card p-6 sm:p-8 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40",
+            class={cn(
+              "flex flex-col rounded-3xl border bg-neutral-900/70 p-6 transition-colors sm:p-8",
               pkg.popular
-                ? "border-(--accent) bg-primary/5"
-                : "border-(--border)",
-            ]}
+                ? "border-primary/60"
+                : "border-white/10 hover:border-white/20",
+            )}
           >
-            {pkg.popular && (
-              <span class="mb-4 inline-block rounded bg-(--accent) px-2 py-1 text-[9px] font-extrabold tracking-wider text-black">
-                RECOMMENDED
-              </span>
-            )}
-            <h4 class="text-lg font-bold">{pkg.name}</h4>
-            {pkg.description && (
-              <p class="mt-2 text-xs text-(--muted)">{pkg.description}</p>
-            )}
-            <div class="my-5 text-3xl font-extrabold tracking-tight text-(--accent)">
-              {formatPrice(pkg.price)}
-              <small class="text-xs font-normal text-(--muted)"> EGP</small>
+            <div class="flex items-start justify-between gap-3">
+              <h4 class="text-xl font-bold text-white">{pkg.name}</h4>
+
+              {pkg.popular && (
+                <span class="shrink-0 rounded-full bg-primary px-3 py-1 text-[9px] font-black uppercase text-black">
+                  Recommended
+                </span>
+              )}
             </div>
 
-            <details class="group border-t border-(--border) pt-5">
-              <summary class="flex cursor-pointer list-none items-center justify-between text-xs font-semibold [&::-webkit-details-marker]:hidden">
+            {pkg.description && (
+              <p class="mt-3 text-xs leading-6 text-neutral-400">
+                {pkg.description}
+              </p>
+            )}
+
+            <div class="my-6 rounded-2xl border border-white/10 bg-dark p-5">
+              <span class="text-[10px] font-bold uppercase tracking-widest text-neutral-500">
+                {pkg.description ? "Starting Investment" : "Package Investment"}
+              </span>
+
+              <div class="mt-2 flex flex-wrap items-baseline gap-2">
+                <span class="font-bebas text-4xl tracking-wide text-primary sm:text-5xl">
+                  {formatPrice(pkg.price)}
+                </span>
+
+                <span class="text-xs font-bold uppercase tracking-wider text-neutral-400">
+                  EGP
+                </span>
+              </div>
+            </div>
+
+            <details class="group rounded-2xl border border-white/10 bg-dark p-4">
+              <summary class="flex cursor-pointer list-none items-center justify-between text-xs font-bold uppercase tracking-wider text-white [&::-webkit-details-marker]:hidden">
                 What's included
-                <span class="text-lg text-(--accent) transition-transform group-open:rotate-45">
+                <span class="text-xl font-normal text-primary transition-transform group-open:rotate-45">
                   +
                 </span>
               </summary>
-              <ul class="mt-4 space-y-3 ps-4 text-xs leading-5 text-(--muted) marker:text-(--accent) list-disc">
+
+              <ul class="mt-4 list-disc space-y-3 border-t border-white/10 pt-4 pl-4 text-xs leading-6 text-neutral-300 marker:text-primary">
                 {pkg.features.map((feature) => (
                   <li>{feature}</li>
                 ))}
               </ul>
             </details>
 
-            <button
-              type="button"
-              class="copy-price flex items-center gap-3 mt-6 text-xs text-(--muted) hover:text-(--accent)"
-              data-copy={`${pkg.description ? "Starting from " : ""}${pkg.price.toLocaleString("en-US")} EGP`}
-            >
-              <CopyIcon size={16} /> Copy price
-            </button>
+            <CopyPriceButton
+              value={`${pkg.description ? "Starting from " : ""}${pkg.price.toLocaleString("en-US")} EGP`}
+              className="mt-6"
+            />
           </article>
         ))}
       </div>
     </section>
 
-    <!-- WEB DEVELOPMENT -->
-    <section id="web" class="scroll-mt-24 border-b border-(--border) py-24">
-      <div class="mb-12">
-        <span class="text-[11px] font-bold tracking-[.13em] text-(--accent)">
-          03 / WEB DEVELOPMENT
-        </span>
-        <h2 class="heading-2 mt-5">
-          Digital experiences.
-          <br />
-          <span class="text-(--accent)">Built to perform.</span>
-        </h2>
-        <p class="mt-4 max-w-xl text-sm leading-7 text-(--muted)">
-          Modern websites and web applications designed around your business
-          goals.
-        </p>
-      </div>
+    <!-- 03 WEB DEVELOPMENT -->
+    <section
+      id="web"
+      class="scroll-mt-32 border-b border-white/10 py-24 sm:py-28"
+    >
+      <SectionHeading
+        number="03"
+        eyebrow="Web Development"
+        title="Digital experiences."
+        highlight="Built to perform."
+        description="Modern websites and web applications engineered around speed, usability, and business goals."
+      />
 
-      <!-- Technologies -->
-      <div class="mb-9 grid gap-4 sm:grid-cols-2">
-        <article
-          class="glass-card p-6 sm:p-8 transition-colors hover:border-primary/40"
-        >
-          <div class="grid size-12 place-items-center rounded-lg bg-(--accent) text-2xl font-black text-black">
-            <AstroidIcon />
+      <!-- TECHNOLOGIES -->
+      <div class="mb-8 mt-12 grid gap-5 sm:grid-cols-2">
+        <article class="rounded-3xl border border-white/10 bg-neutral-900/70 p-7 transition-colors hover:border-primary/40 sm:p-8">
+          <div class="flex items-center justify-between">
+            <div class="grid size-14 place-items-center rounded-2xl bg-primary text-2xl text-black">
+              <IconBrandAstro />
+            </div>
+
+            <span class="rounded-full border border-white/10 px-3 py-2 text-[9px] font-bold uppercase tracking-wider text-neutral-400">
+              Performance First
+            </span>
           </div>
-          <h3 class="mt-7 text-xl font-bold">Astro Development</h3>
-          <p class="mt-3 text-sm leading-7 text-(--muted)">
+
+          <h3 class="mt-7 text-xl font-bold uppercase">Astro Development</h3>
+
+          <p class="mt-3 text-sm leading-7 text-neutral-400">
             Fast, lightweight websites for content-driven experiences, blogs,
-            portfolios and business websites.
+            portfolios, and business landing sites.
           </p>
-          <span class="mt-5 inline-block text-[9px] font-bold tracking-widest text-(--accent)">
-            PERFORMANCE FIRST
-          </span>
         </article>
 
-        <article
-          class="glass-card p-6 sm:p-8 transition-colors hover:border-primary/40"
-        >
-          <div class="grid size-12 place-items-center rounded-lg bg-(--accent) text-2xl font-black text-black">
-            <RiNextjsLine />
+        <article class="rounded-3xl border border-white/10 bg-neutral-900/70 p-7 transition-colors hover:border-primary/40 sm:p-8">
+          <div class="flex items-center justify-between">
+            <div class="grid size-14 place-items-center rounded-2xl bg-primary text-2xl text-black">
+              <RiNextjsLine />
+            </div>
+
+            <span class="rounded-full border border-white/10 px-3 py-2 text-[9px] font-bold uppercase tracking-wider text-neutral-400">
+              Flexible & Dynamic
+            </span>
           </div>
-          <h3 class="mt-7 text-xl font-bold">Next.js Development</h3>
-          <p class="mt-3 text-sm leading-7 text-(--muted)">
-            Dynamic websites, applications, authentication, dashboards and
-            complex integrations.
+
+          <h3 class="mt-7 text-xl font-bold uppercase">Next.js Development</h3>
+
+          <p class="mt-3 text-sm leading-7 text-neutral-400">
+            Interactive web applications, authentication, dashboards, custom
+            workflows, and complex integrations.
           </p>
-          <span class="mt-5 inline-block text-[9px] font-bold tracking-widest text-(--accent)">
-            FLEXIBLE & DYNAMIC
-          </span>
         </article>
       </div>
 
-      <p class="mb-7 max-w-3xl text-xs leading-7 text-(--muted)">
-        Astro is suitable for content-driven websites, blogs, portfolios and
-        business websites. Next.js is suitable for dynamic websites,
-        applications, authentication, dashboards and complex integrations.
-        Pricing depends on project scope and functionality, not simply the
-        framework.
+      <p class="mb-8 max-w-3xl text-xs leading-7 text-neutral-500">
+        Astro fits content-focused sites, blogs, portfolios, and marketing
+        pages, while Next.js fits dynamic web apps, portals, and custom
+        integrations. Final pricing depends on scope and features rather than
+        framework choice alone.
       </p>
 
-      <div class="grid gap-5 lg:grid-cols-2">
+      <!-- FRAMEWORK PRICING -->
+      <div class="grid gap-6 lg:grid-cols-2">
         {[
           { title: "Astro Projects", tag: "ASTRO", items: astroPrices },
           { title: "Next.js Projects", tag: "NEXT.JS", items: nextPrices },
         ].map((group) => (
-          <div
-            class="glass-card p-6 sm:p-8 md:p-10"
-          >
-            <div class="mb-6 flex items-center justify-between">
-              <h3 class="text-lg font-bold">{group.title}</h3>
-              <span class="text-[9px] font-bold tracking-widest text-(--muted)">
-                {group.tag}
-              </span>
+          <div class="rounded-3xl border border-white/10 bg-neutral-900/70 p-6 sm:p-8">
+            <CardHeading title={group.title} label={group.tag} />
+
+            <div class="divide-y divide-white/10">
+              {group.items.map((item) => {
+                const displayPrice = item.max
+                  ? formatPrice(item.min, item.max)
+                  : `From ${formatPrice(item.min)}`;
+
+                const copyValue = item.max
+                  ? `${formatPrice(item.min, item.max)} EGP`
+                  : `Starting from ${formatPrice(item.min)} EGP`;
+
+                return (
+                  <PriceRow
+                    name={item.name}
+                    price={displayPrice}
+                    copyText={copyValue}
+                  />
+                );
+              })}
             </div>
-            {group.items.map((item) => (
-              <div class="flex min-h-16 items-center gap-2 border-b border-(--border) py-3 last:border-0">
-                <span class="min-w-0 flex-1 text-xs leading-6 text-white/70">
-                  {item.name}
-                </span>
-                <strong class="shrink-0 text-end text-xs text-(--accent)">
-                  {item.max
-                    ? formatPrice(item.min, item.max)
-                    : `Starting from ${formatPrice(item.min)}`}
-                  <small class="text-[10px] font-normal text-(--muted)">
-                    {" "}
-                    EGP
-                  </small>
-                </strong>
-                <button
-                  type="button"
-                  class="copy-price flex items-center gap-3 rounded p-1 text-sm text-(--muted) hover:text-(--accent)"
-                  data-copy={`${item.max ? formatPrice(item.min, item.max) : `Starting from ${formatPrice(item.min)}`} EGP`}
-                  aria-label={`Copy ${item.name} price`}
-                >
-                  <CopyIcon size={16} />
-                </button>
-              </div>
-            ))}
           </div>
         ))}
       </div>
 
-      <!-- Additional services -->
-      <div
-        class="glass-card mt-6 p-6 sm:p-8 md:p-10"
-      >
-        <div class="mb-6 flex items-center justify-between">
-          <h3 class="text-lg font-bold">Additional Services</h3>
-          <span class="text-[9px] font-bold tracking-widest text-(--muted)">
-            ADD-ONS
-          </span>
-        </div>
+      <!-- ADDITIONAL SERVICES -->
+      <div class="mt-6 rounded-3xl border border-white/10 bg-neutral-900/70 p-6 sm:p-8">
+        <CardHeading title="Additional Services" label="ADD-ONS" />
 
-        {additionalServices.map((item) => (
-          <div class="flex min-h-16 items-center gap-3 border-b border-(--border) py-3 last:border-0">
-            <span class="min-w-0 flex-1 text-xs leading-6 text-white/70">
-              {item.name}
-            </span>
-            <strong class="shrink-0 text-xs text-(--accent)">
-              {formatPrice(item.min, item.max)}
-              <small class="text-[10px] font-normal text-(--muted)">
-                {" "}
-                EGP{item.unit || ""}
-              </small>
-            </strong>
-            <button
-              type="button"
-              class="copy-price flex items-center gap-3 rounded p-1 text-sm text-(--muted) hover:text-(--accent)"
-              data-copy={`${formatPrice(item.min, item.max)} EGP${item.unit || ""}`}
-              aria-label={`Copy ${item.name} price`}
-            >
-              <CopyIcon size={16} />
-            </button>
-          </div>
-        ))}
+        <div class="divide-y divide-white/10">
+          {additionalServices.map((item) => {
+            const formatted = formatPrice(item.min, item.max);
+            const unitSuffix = item.unit || "";
+
+            return (
+              <PriceRow
+                name={item.name}
+                price={formatted}
+                unit={`EGP${unitSuffix}`}
+                copyText={`${formatted} EGP${unitSuffix}`}
+              />
+            );
+          })}
+        </div>
       </div>
     </section>
 
-    <!-- BUSINESS PACKAGES -->
+    <!-- 04 BUSINESS PACKAGES -->
     <section
       id="business-packages"
-      class="scroll-mt-24 border-b border-(--border) py-24"
+      class="scroll-mt-32 border-b border-white/10 py-24 sm:py-28"
     >
-      <div class="mb-12">
-        <span class="text-[11px] font-bold tracking-[.13em] text-(--accent)">
-          04 / COMPLETE SOLUTIONS
-        </span>
-        <h2 class="heading-2 mt-5">
-          Everything your business{" "}
-          <span class="text-(--accent)">needs to grow.</span>
-        </h2>
-        <p class="mt-4 max-w-xl text-sm leading-7 text-(--muted)">
-          Combined creative and development solutions to launch or elevate your
-          digital presence.
-        </p>
-      </div>
+      <SectionHeading
+        number="04"
+        eyebrow="Complete Solutions"
+        title="Everything your business"
+        highlight="needs to grow."
+        description="Bundled creative and web solutions to launch or upgrade your digital presence seamlessly."
+      />
 
-      <div class="grid gap-4 lg:grid-cols-3">
+      <div class="mt-12 grid gap-5 lg:grid-cols-3">
         {businessPackages.map((pkg) => (
           <article
-            class:list={[
-              "glass-card p-6 sm:p-8 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40",
+            class={cn(
+              "flex flex-col rounded-3xl border bg-neutral-900/70 p-6 transition-colors sm:p-8",
               pkg.popular
-                ? "border-(--accent) bg-primary/5"
-                : "border-(--border)",
-            ]}
+                ? "border-primary/60"
+                : "border-white/10 hover:border-white/20",
+            )}
           >
-            {pkg.popular && (
-              <span class="mb-4 inline-block rounded bg-(--accent) px-2 py-1 text-[9px] font-extrabold tracking-wider text-black">
-                RECOMMENDED
-              </span>
-            )}
-            <h3 class="min-h-12 text-lg font-bold leading-6">{pkg.name}</h3>
-            {pkg.description && (
-              <p class="mt-2 text-xs text-(--muted)">{pkg.description}</p>
-            )}
-            <div class="my-6 text-3xl font-extrabold tracking-tight text-(--accent)">
-              {formatPrice(pkg.price)}
-              <small class="text-xs font-normal text-(--muted)"> EGP</small>
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="text-xl font-bold leading-snug text-white uppercase">
+                {pkg.name}
+              </h3>
+
+              {pkg.popular && (
+                <span class="shrink-0 rounded-full bg-primary px-3 py-1 text-[9px] font-black uppercase text-black">
+                  Recommended
+                </span>
+              )}
             </div>
 
-            <ul class="space-y-4 border-t border-(--border) pt-6 text-xs leading-5 text-white/70">
+            {pkg.description && (
+              <p class="mt-3 text-xs leading-6 text-neutral-400">
+                {pkg.description}
+              </p>
+            )}
+
+            <div class="my-6 rounded-2xl border border-white/10 bg-dark p-5">
+              <span class="text-[10px] font-bold uppercase tracking-widest text-neutral-500">
+                {pkg.description ? "Starting Bundle" : "Bundle Price"}
+              </span>
+
+              <div class="mt-2 flex flex-wrap items-baseline gap-2">
+                <span class="font-bebas text-4xl tracking-wide text-primary sm:text-5xl">
+                  {formatPrice(pkg.price)}
+                </span>
+
+                <span class="text-xs font-bold uppercase tracking-wider text-neutral-400">
+                  EGP
+                </span>
+              </div>
+            </div>
+
+            <ul class="space-y-4 border-t border-white/10 pt-6 text-xs leading-6 text-neutral-300 sm:text-sm">
               {pkg.features.map((feature) => (
-                <li class="flex gap-3">
-                  <span class="text-(--accent)">
-                    <Check />
-                  </span>
-                  {feature}
+                <li class="flex items-start gap-3">
+                  <Check size={16} className="mt-1 shrink-0 text-primary" />
+                  <span>{feature}</span>
                 </li>
               ))}
             </ul>
 
-            <button
-              type="button"
-              class="copy-price flex items-center gap-3 mt-7 text-xs text-(--muted) hover:text-(--accent)"
-              data-copy={`${pkg.description ? "Starting from " : ""}${pkg.price.toLocaleString("en-US")} EGP`}
-            >
-              <CopyIcon size={16} /> Copy price
-            </button>
+            <CopyPriceButton
+              value={`${pkg.description ? "Starting from " : ""}${pkg.price.toLocaleString("en-US")} EGP`}
+              className="mt-8"
+            />
           </article>
         ))}
       </div>
 
-      <p class="mt-6 text-xs leading-6 text-(--muted)">
+      <p class="mt-6 text-xs leading-6 text-neutral-500">
         Package prices are estimates based on the described scope. Custom
         requirements may affect the final quotation.
       </p>
     </section>
 
-    <!-- QUOTATION CALCULATOR -->
-    <section id="calculator" class="border-b border-(--border) py-24">
-      <div class="mb-12">
-        <span class="text-[11px] font-bold tracking-[.13em] text-(--accent)">
-          05 / PROJECT ESTIMATOR
-        </span>
-        <h2 class="heading-2 mt-5">
-          Let's calculate <span class="text-(--accent)">your project.</span>
-        </h2>
-        <p class="mt-4 text-sm leading-7 text-(--muted)">
-          Build an estimated quotation based on your requirements.
-        </p>
-      </div>
+    <!-- 05 CALCULATOR -->
+    <section
+      id="calculator"
+      class="scroll-mt-32 border-b border-white/10 py-24 sm:py-28"
+    >
+      <SectionHeading
+        number="05"
+        eyebrow="Project Estimator"
+        title="Let's calculate"
+        highlight="your project."
+        description="Build a quick estimate based on your selected service, quantity, additional costs, and deposit split."
+      />
 
-      <div
-        class="glass-card grid gap-6 p-6 sm:p-8 lg:grid-cols-[1.2fr_.8fr]"
-      >
+      <div class="mt-12 grid gap-6 rounded-3xl border border-white/10 bg-neutral-900/70 p-6 sm:p-8 md:p-10 lg:grid-cols-[1.15fr_.85fr]">
+        <!-- INPUTS -->
         <div class="grid content-start gap-6">
           <div class="grid gap-2">
-            <label for="quote-category" class="text-xs font-semibold">
+            <label for="quote-category" class="form-label">
               Service category
             </label>
+
             <select
               id="quote-category"
-              class={cn(baseInput, "appearance-none cursor-pointer mt-0 pr-10")}
+              class={cn(baseInput, "input-field cursor-pointer")}
             >
               {[
                 "Social Media",
@@ -575,154 +609,203 @@ const quoteOptions = [
                 "Additional Services",
                 "Business Packages",
               ].map((item) => (
-                <option value={item}>{item}</option>
+                <option value={item} class="bg-neutral-900 text-white">
+                  {item}
+                </option>
               ))}
             </select>
           </div>
 
           <div class="grid gap-2">
-            <label for="quote-service" class="text-xs font-semibold">
+            <label for="quote-service" class="form-label">
               Select a service or package
             </label>
+
             <select
               id="quote-service"
-              class={cn(baseInput, "appearance-none cursor-pointer mt-0 pr-10")}
+              class={cn(baseInput, "input-field cursor-pointer")}
             ></select>
           </div>
 
-          <div class="grid gap-2">
-            <label for="quote-quantity" class="text-xs font-semibold">
-              Quantity
-            </label>
-            <input
-              id="quote-quantity"
-              type="number"
-              min="1"
-              value="1"
-              class={baseInput}
-            />
-            <span class="text-[11px] text-(--muted)">
-              For multiple units of the selected service.
-            </span>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div class="grid gap-2">
+              <label for="quote-quantity" class="form-label">
+                Quantity
+              </label>
+
+              <input
+                id="quote-quantity"
+                type="number"
+                min="1"
+                value="1"
+                class={cn(baseInput, "input-field")}
+              />
+
+              <span class="text-[11px] text-neutral-500">
+                Units of the selected item.
+              </span>
+            </div>
+
+            <div class="grid gap-2">
+              <label for="quote-deposit" class="form-label">
+                Deposit percentage
+              </label>
+
+              <select
+                id="quote-deposit"
+                class={cn(baseInput, "input-field cursor-pointer")}
+              >
+                <option value="30">30%</option>
+                <option value="40">40%</option>
+                <option value="50" selected>
+                  50%
+                </option>
+                <option value="60">60%</option>
+              </select>
+            </div>
           </div>
 
           <div class="grid gap-2">
-            <label for="quote-custom" class="text-xs font-semibold">
+            <label for="quote-custom" class="form-label">
               Additional costs / Custom budget (EGP)
             </label>
+
             <input
               id="quote-custom"
               type="number"
               min="0"
               value="0"
-              class={baseInput}
+              class={cn(baseInput, "input-field")}
             />
           </div>
 
-          <div class="grid gap-2">
-            <label for="quote-deposit" class="text-xs font-semibold">
-              Deposit percentage
-            </label>
-            <select
-              id="quote-deposit"
-              class={cn(baseInput, "appearance-none cursor-pointer mt-0 pr-10")}
-            >
-              <option value="30">30%</option>
-              <option value="40">40%</option>
-              <option value="50" selected>
-                50%
-              </option>
-              <option value="60">60%</option>
-            </select>
-          </div>
-
-          <p class="text-[11px] leading-6 text-(--muted)">
-            Estimates are based on the selected starting price. Final quotations
-            may vary according to project scope and requirements.
+          <p class="text-xs leading-6 text-neutral-500">
+            Estimates use starting prices. Final quotations may adjust based on
+            scope, deliverables, and custom requirements.
           </p>
         </div>
 
-        <!-- Result -->
-        <div class="flex flex-col justify-center rounded-3xl border border-primary/20 bg-neutral-900/70 p-6 sm:p-8">
-          <span class="text-[10px] font-bold tracking-widest text-(--accent)">
-            YOUR ESTIMATED QUOTATION
-          </span>
+        <!-- RESULT -->
+        <div class="flex flex-col justify-between rounded-3xl border border-primary/30 bg-dark p-6 sm:p-8">
+          <div>
+            <div class="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-3 py-2">
+              <span class="size-1.5 rounded-full bg-primary"></span>
 
-          <div
-            id="quote-total"
-            class="my-7 wrap-break-word text-3xl font-extrabold tracking-tight sm:text-4xl"
-          >
-            0 <small class="text-xs font-normal text-(--muted)">EGP</small>
+              <span class="text-[10px] font-extrabold uppercase tracking-widest text-primary">
+                Estimated Quotation
+              </span>
+            </div>
+
+            <div class="mt-7 border-b border-white/10 pb-7">
+              <span class="text-[10px] font-bold uppercase tracking-widest text-neutral-500">
+                Estimated Total
+              </span>
+
+              <div class="mt-2 flex items-baseline gap-2">
+                <span
+                  id="quote-total"
+                  class="font-bebas text-6xl leading-none text-primary sm:text-7xl"
+                >
+                  0
+                </span>
+
+                <span class="text-xs font-bold uppercase tracking-widest text-neutral-400">
+                  EGP
+                </span>
+              </div>
+            </div>
+
+            <div class="mt-6 space-y-3">
+              <div class="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-neutral-900 px-4 py-4">
+                <span class="text-xs text-neutral-400">Required deposit</span>
+
+                <strong
+                  id="quote-deposit-value"
+                  class="font-bebas text-2xl text-primary sm:text-3xl"
+                >
+                  0 EGP
+                </strong>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-neutral-900 px-4 py-4">
+                <span class="text-xs text-neutral-400">Remaining balance</span>
+
+                <strong
+                  id="quote-remaining"
+                  class="font-bebas text-2xl text-white sm:text-3xl"
+                >
+                  0 EGP
+                </strong>
+              </div>
+            </div>
           </div>
 
-          <div class="my-4 h-px bg-white/10"></div>
+          <div class="mt-8">
+            <PrimaryBtn
+              id="copy-quote"
+              type="button"
+              text="Copy quotation"
+              variant="secondary"
+              className="w-full"
+            />
 
-          <div class="my-3 flex items-center justify-between gap-3 text-xs">
-            <span class="text-(--muted)">Required deposit</span>
-            <strong id="quote-deposit-value" class="text-end text-(--accent)">
-              0 EGP
-            </strong>
+            <p class="mt-4 text-[11px] leading-5 text-neutral-500">
+              This is an estimated quotation, not a final invoice.
+            </p>
           </div>
-
-          <div class="my-3 flex items-center justify-between gap-3 text-xs">
-            <span class="text-(--muted)">Remaining balance</span>
-            <strong id="quote-remaining" class="text-end text-(--accent)">
-              0 EGP
-            </strong>
-          </div>
-
-          <div class="my-4 h-px bg-white/10"></div>
-
-          <PrimaryBtn
-            id="copy-quote"
-            type="button"
-            text="Copy quotation"
-            variant="secondary"
-            className="w-full"
-          />
-
-          <span class="mt-4 text-[10px] leading-5 text-(--muted)">
-            This is an estimated quotation, not a final invoice.
-          </span>
         </div>
       </div>
     </section>
 
-    <!-- POLICIES -->
-    <section class="border-b border-(--border) py-24">
-      <div class="mb-12">
-        <span class="text-[11px] font-bold tracking-[.13em] text-(--accent)">
-          06 / WORKING TOGETHER
-        </span>
-        <h2 class="heading-2 mt-5">
-          Clear terms.
-          <br />
-          <span class="text-(--accent)">Better collaboration.</span>
-        </h2>
-        <p class="mt-4 max-w-xl text-sm leading-7 text-(--muted)">
-          A few things to know before we start working together.
-        </p>
-      </div>
+    <!-- 06 POLICIES -->
+    <section class="py-24 sm:py-28">
+      <SectionHeading
+        number="06"
+        eyebrow="Working Together"
+        title="Clear terms."
+        highlight="Better collaboration."
+        description="Key policies and expectations before we kick off your project."
+      />
 
-      <div class="border-t border-(--border)">
+      <div class="mt-12 divide-y divide-white/10 overflow-hidden rounded-3xl border border-white/10 bg-neutral-900/70 px-5 sm:px-8">
         {policies.map((policy, index) => (
-          <div class="grid grid-cols-[30px_1fr_20px] items-center gap-4 border-b border-(--border) py-6 sm:grid-cols-[45px_1fr_25px]">
-            <span class="text-xs text-(--accent)">
+          <div class="grid grid-cols-[32px_1fr_20px] items-center gap-4 py-5 sm:grid-cols-[44px_1fr_24px]">
+            <span class="font-mono text-xs text-primary">
               {String(index + 1).padStart(2, "0")}
             </span>
-            <p class="m-0 text-xs leading-7 text-white/70 sm:text-sm">
+
+            <p class="m-0 text-xs leading-7 text-neutral-300 sm:text-sm">
               {policy}
             </p>
-            <span class="text-xs text-(--muted)">↗</span>
+
+            <span class="text-end text-xs text-neutral-600">↗</span>
           </div>
         ))}
       </div>
     </section>
+
+    <!-- BOTTOM NOTE -->
+    <div class="flex flex-col gap-4 border-t border-white/10 py-8 sm:flex-row sm:items-center sm:justify-between">
+      <p class="text-xs leading-6 text-neutral-500">
+        Have a project that needs a custom scope? Let's discuss your
+        requirements.
+      </p>
+
+      <a
+        href="/contact"
+        class="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-wider text-primary transition-colors hover:text-white"
+      >
+        Discuss your project
+        <span class="text-lg">↗</span>
+      </a>
+    </div>
   </div>
 </section>
 
 <script>
-  const root = document.querySelector("#pricing");
+  const root = document.querySelector<HTMLElement>(
+    "#pricing[data-quote-options]",
+  );
 
   if (root && !root.hasAttribute("data-initialized")) {
     root.setAttribute("data-initialized", "true");
@@ -736,6 +819,7 @@ const quoteOptions = [
     }
 
     const serializedOptions = root.getAttribute("data-quote-options");
+
     if (!serializedOptions) {
       throw new Error("Pricing calculator options are missing.");
     }
@@ -752,8 +836,11 @@ const quoteOptions = [
     const numberFormatter = new Intl.NumberFormat("en-US", {
       maximumFractionDigits: 0,
     });
-    const money = (value: number) =>
-      `${numberFormatter.format(Math.round(value))} EGP`;
+
+    const formatAmount = (value: number) =>
+      numberFormatter.format(Math.round(value));
+
+    const money = (value: number) => `${formatAmount(value)} EGP`;
 
     const category = $("#quote-category") as HTMLSelectElement;
     const service = $("#quote-service") as HTMLSelectElement;
@@ -761,9 +848,22 @@ const quoteOptions = [
     const custom = $("#quote-custom") as HTMLInputElement;
     const deposit = $("#quote-deposit") as HTMLSelectElement;
 
-    const totalOutput = $("#quote-total")!;
-    const depositOutput = $("#quote-deposit-value")!;
-    const remainingOutput = $("#quote-remaining")!;
+    const totalOutput = $("#quote-total") as HTMLElement;
+    const depositOutput = $("#quote-deposit-value") as HTMLElement;
+    const remainingOutput = $("#quote-remaining") as HTMLElement;
+
+    if (
+      !category ||
+      !service ||
+      !quantity ||
+      !custom ||
+      !deposit ||
+      !totalOutput ||
+      !depositOutput ||
+      !remainingOutput
+    ) {
+      throw new Error("Pricing calculator elements are missing.");
+    }
 
     let currentQuote = "";
 
@@ -782,8 +882,7 @@ const quoteOptions = [
       const depositAmount = total * percentage;
       const remaining = total - depositAmount;
 
-      totalOutput.innerHTML = `${money(total)} <small class="text-xs font-normal text-[var(--muted)]">EGP</small>`;
-
+      totalOutput.textContent = formatAmount(total);
       depositOutput.textContent = money(depositAmount);
       remainingOutput.textContent = money(remaining);
 
@@ -820,6 +919,7 @@ const quoteOptions = [
     custom.addEventListener("input", calculate);
     deposit.addEventListener("change", calculate);
 
+    // Copy individual prices
     root.addEventListener("click", async (event) => {
       if (!(event.target instanceof Element)) return;
 
@@ -829,77 +929,122 @@ const quoteOptions = [
       const value = button.dataset.copy;
       if (!value) return;
 
+      const label = button.querySelector<HTMLElement>(".copy-label");
+      const originalLabel = label?.textContent ?? "Copy price";
+
       try {
         await navigator.clipboard.writeText(value);
-        const previous = button.innerHTML;
-        button.innerHTML = "✓ Copied!";
-        button.classList.add("text-primary");
+
+        button.classList.add("border-primary", "text-primary");
+
+        if (label) label.textContent = "Copied!";
 
         window.setTimeout(() => {
-          button.innerHTML = previous;
-          button.classList.remove("text-primary");
+          button.classList.remove("border-primary", "text-primary");
+          if (label) label.textContent = originalLabel;
         }, 1500);
       } catch {
-        button.textContent = "Copy unavailable";
+        if (label) label.textContent = "Unavailable";
+
+        window.setTimeout(() => {
+          if (label) label.textContent = originalLabel;
+        }, 1500);
       }
     });
 
     // Copy quotation
     $("#copy-quote")?.addEventListener("click", async (event) => {
       const button = event.currentTarget as HTMLButtonElement;
-      const previous = button.innerHTML;
+      const previous = button.textContent ?? "Copy quotation";
 
       try {
         await navigator.clipboard.writeText(currentQuote);
-        button.innerHTML = "✓ Quotation copied!";
+        button.textContent = "✓ Quotation copied!";
       } catch {
         button.textContent = "Copy unavailable";
       }
 
       window.setTimeout(() => {
-        button.innerHTML = previous;
+        button.textContent = previous;
       }, 2000);
     });
 
     // Active navigation
     const links = root.querySelectorAll<HTMLAnchorElement>(".nav-link");
+    const navigationItems = Array.from(links)
+      .map((link) => ({
+        link,
+        section: root.querySelector<HTMLElement>(link.hash),
+      }))
+      .filter(
+        (item): item is { link: HTMLAnchorElement; section: HTMLElement } =>
+          item.section !== null,
+      );
 
-    const navigationObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
+    let navigationUpdateQueued = false;
+    const updateActiveNavigation = () => {
+      if (navigationUpdateQueued) return;
+      navigationUpdateQueued = true;
 
-          links.forEach((link) => {
-            const active = link.hash === `#${entry.target.id}`;
-
-            link.classList.toggle("bg-primary", active);
-            link.classList.toggle("text-black", active);
-            link.classList.toggle("text-[var(--muted)]", !active);
-          });
+      window.requestAnimationFrame(() => {
+        navigationUpdateQueued = false;
+        const bandTop = window.innerHeight * 0.25;
+        const bandBottom = window.innerHeight * 0.35;
+        const activeItem = navigationItems.find(({ section }) => {
+          const bounds = section.getBoundingClientRect();
+          return bounds.top < bandBottom && bounds.bottom > bandTop;
         });
-      },
-      { rootMargin: "-25% 0px -65% 0px" },
-    );
 
-    ["social", "branding", "web", "business-packages"].forEach((id) => {
-      const section = root.querySelector(`#${id}`);
-      if (section) navigationObserver.observe(section);
+        navigationItems.forEach(({ link, section }) => {
+          const active = section === activeItem?.section;
+
+          link.classList.toggle("border-primary/30", active);
+          link.classList.toggle("bg-primary", active);
+          link.classList.toggle("text-black", active);
+          link.classList.toggle("text-neutral-400", !active);
+
+          if (active) {
+            link.setAttribute("aria-current", "location");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+      });
+    };
+
+    window.addEventListener("scroll", updateActiveNavigation, {
+      passive: true,
     });
+    window.addEventListener("resize", updateActiveNavigation);
+    updateActiveNavigation();
 
     updateServices();
   }
 </script>
 
 <style>
-  @keyframes fade-up {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
+  #pricing {
+    scroll-behavior: smooth;
+  }
+
+  #pricing .hero-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--color-primary, #eab308);
+    transition: color 250ms ease;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    #pricing .hero-outline:hover {
+      color: var(--color-primary, #eab308);
     }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  }
+
+  #pricing .form-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #d4d4d4;
   }
 
   @media (prefers-reduced-motion: reduce) {

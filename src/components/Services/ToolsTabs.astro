@@ -1,3 +1,4 @@
+
 ---
 import { useTranslations } from "@/utils/i18n";
 import {
@@ -6,11 +7,11 @@ import {
   IconBrandFigma,
   IconBrandFramer,
   IconBrandAdobePhotoshop,
-  IconBrandAdobe,
   IconBrandNextjs,
   IconBrandReact,
   IconBrandSvelte,
-  IconBrandFlutter,
+  IconBrandAstro,
+  IconBrandAdobeIllustrator,
 } from "@tabler/icons-react";
 
 interface Props {
@@ -21,141 +22,290 @@ const { locale } = Astro.props;
 const currentLocale = locale || Astro.currentLocale;
 const t = useTranslations(currentLocale);
 
-// Fully strict type definition ensuring zero usage of implicit/explicit 'any' types
 type TablerIconComponent = typeof IconCode;
 
 interface ToolItem {
   Icon: TablerIconComponent;
   label: string;
+  role: string;
 }
 
 const designTools: ToolItem[] = [
-  { Icon: IconBrandFigma, label: "Figma" },
-  { Icon: IconBrandFramer, label: "Framer" },
-  { Icon: IconBrandAdobePhotoshop, label: "Photoshop" },
-  { Icon: IconBrandAdobe, label: "Illustrator" },
+  { Icon: IconBrandFigma, label: "Figma", role: "UI & Design Systems" },
+  { Icon: IconBrandFramer, label: "Framer", role: "Interactive & Motion" },
+  { Icon: IconBrandAdobePhotoshop, label: "Photoshop", role: "Visual & Raster" },
+  { Icon: IconBrandAdobeIllustrator, label: "Illustrator", role: "Brand & Vector" },
 ];
 
 const devTools: ToolItem[] = [
-  { Icon: IconBrandNextjs, label: "Next.js" },
-  { Icon: IconBrandReact, label: "React.js" },
-  { Icon: IconBrandSvelte, label: "SvelteKit" },
-  { Icon: IconBrandReact, label: "React Native" },
-  { Icon: IconBrandFlutter, label: "Flutter" },
+  { Icon: IconBrandNextjs, label: "Next.js", role: "Full-Stack Web" },
+  { Icon: IconBrandReact, label: "React.js", role: "Component UI" },
+  { Icon: IconBrandSvelte, label: "SvelteKit", role: "Reactive Apps" },
+  { Icon: IconBrandAstro, label: "Astro", role: "Fast Content Sites" },
 ];
 ---
 
-<section class="flex flex-col gap-12 py-16 w-full" id="tools-tabs-section">
-  
-  {/* ── Header & Tabs System ────────────────────────────────────── */}
-  <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-8 border-b border-white/10 pb-8">
-    
-    {/* Editorial Title */}
-    <div class="flex flex-col gap-4">
-      <span class="font-mono text-[11px] tracking-[0.25em] uppercase text-white/30">
-        {t("Span.Design")} / {t("Span.Development")}
-      </span>
-      <h2 class="font-bebas uppercase text-[clamp(48px,8vw,100px)] leading-[0.85] tracking-[-0.01em] text-white">
-        Tools I <span class="text-primary">Use</span>
+<section
+  id="tools-tabs-section"
+  class="relative w-full py-8 md:py-12"
+>
+  <!-- Header -->
+  <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-8 md:pb-10 border-b border-white/[0.08]">
+
+    <div>
+      <div class="flex items-center gap-3 mb-5">
+        <span class="w-2 h-2 bg-primary rounded-full"></span>
+        <span class="font-mono text-[9px] md:text-[10px] uppercase tracking-[0.3em] text-primary">
+          {t("Span.Design")} / {t("Span.Development")}
+        </span>
+      </div>
+
+      <h2 class="font-bebas uppercase leading-[0.85] tracking-tight text-5xl sm:text-6xl md:text-7xl">
+        <span class="text-white">The tools</span>
+        <span class="text-transparent [-webkit-text-stroke:1.2px_var(--color-primary)]">
+          behind my work.
+        </span>
       </h2>
+
+      <p class="mt-5 max-w-md text-sm leading-relaxed text-white/40">
+        A selection of tools I use to turn creative ideas into thoughtful
+        visual identities and digital experiences.
+      </p>
     </div>
 
-    {/* Sharp Segmented Tabs */}
-    <div class="flex w-full overflow-hidden rounded-4xl lg:w-auto border border-white/10 bg-neutral-950">
+    <!-- Tabs -->
+    <div
+      role="tablist"
+      aria-label="Tool categories"
+      class="flex w-full sm:w-fit gap-1 rounded-full border border-white/10 bg-white/[0.025] p-1.5"
+    >
       <button
+        type="button"
+        role="tab"
+        id="tools-tab-design"
+        aria-controls="tools-panel-design"
+        aria-selected="true"
+        tabindex="0"
         data-tab-trigger="design"
-        class="tab-btn flex-1 lg:flex-none flex items-center justify-center gap-3 px-8 py-4 font-mono text-[12px] tracking-[0.15em] uppercase transition-all duration-300 border-r border-white/10 bg-primary text-black"
+        class="tab-btn flex flex-1 sm:flex-none items-center justify-center gap-2.5 rounded-full bg-primary px-5 sm:px-7 py-3 text-[10px] font-bold tracking-[0.15em] uppercase text-black transition-all duration-300"
       >
-        <IconPalette className="w-5 h-5 transition-colors" stroke={1.5} />
-        {t("Span.Design")}
+        <IconPalette className="w-4 h-4" stroke={1.8} />
+        <span>{t("Span.Design")}</span>
       </button>
-      
+
       <button
+        type="button"
+        role="tab"
+        id="tools-tab-development"
+        aria-controls="tools-panel-development"
+        aria-selected="false"
+        tabindex="-1"
         data-tab-trigger="development"
-        class="tab-btn flex-1 lg:flex-none flex items-center justify-center gap-3 px-8 py-4 font-mono text-[12px] tracking-[0.15em] uppercase transition-all duration-300 text-white/40 hover:bg-white/5 hover:text-white"
+        class="tab-btn flex flex-1 sm:flex-none items-center justify-center gap-2.5 rounded-full px-5 sm:px-7 py-3 text-[10px] font-bold tracking-[0.15em] uppercase text-white/40 hover:text-white transition-all duration-300"
       >
-        <IconCode className="w-5 h-5 transition-colors" stroke={1.5} />
-        {t("Span.Development")}
+        <IconCode className="w-4 h-4" stroke={1.8} />
+        <span>{t("Span.Development")}</span>
       </button>
     </div>
   </div>
 
-  {/* ── Tools Wireframe Grids ────────────────────────────────────── */}
-  <div class="w-full relative min-h-87.5 md:min-h-60">
-    
-    {/* Design Panel */}
+  <!-- Tool panels -->
+  <div class="pt-8 md:pt-10">
+
+    <!-- Design -->
     <div
+      role="tabpanel"
+      id="tools-panel-design"
+      aria-labelledby="tools-tab-design"
+      tabindex="0"
       data-tab-panel="design"
-      class="tab-panel absolute inset-0 grid grid-cols-2 rounded-3xl md:grid-cols-3 lg:grid-cols-5 w-full opacity-100 scale-100 blur-0 pointer-events-auto transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+      class="tab-panel grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4"
     >
-      {designTools.map((tool) => (
-        <div class="group flex flex-col items-center justify-center gap-6 p-10 first:rounded-l-2xl last:rounded-r-2xl border border-white/10 bg-neutral-900/30 hover:bg-primary transition-colors duration-300 cursor-default">
-          <div class="text-white/30 group-hover:text-black transition-colors duration-300">
-            <tool.Icon className="w-7 h-7 md:w-8 md:h-8" stroke={1.2} />
+      {designTools.map((tool, idx) => (
+        <div class="tool-card group rounded-3xl relative flex flex-col justify-between min-h-48 p-5 md:p-6 border border-white/8 overflow-hidden bg-white/1.5 transition-all duration-500 hover:border-primary/40 hover:bg-primary/[0.035]">
+          <div class="flex items-center pb-2 justify-between">
+            <span class="font-mono text-[9px] tracking-[0.2em] text-white/25 group-hover:text-primary transition-colors">
+              / 0{idx + 1}
+            </span>
+
+            <span class="font-mono text-[8px] uppercase tracking-widest text-white/20">
+              Design
+            </span>
           </div>
-          <span class="font-mono text-[12px] tracking-[0.15em] uppercase text-white group-hover:text-black transition-colors duration-300">
-            {tool.label}
-          </span>
+
+          <div>
+            <div class="w-11 h-11 rounded-2xl flex items-center justify-center mb-7 border border-white/10 text-white/60 group-hover:text-primary group-hover:border-primary/40 transition-all duration-300">
+              <tool.Icon className="w-5 h-5" stroke={1.4} />
+            </div>
+
+            <h3 class="font-bebas text-3xl md:text-4xl uppercase text-white group-hover:text-primary transition-colors">
+              {tool.label}
+            </h3>
+
+            <p class="mt-1 font-mono text-[9px] uppercase tracking-[0.12em] text-white/30">
+              {tool.role}
+            </p>
+          </div>
+
+          <span class="absolute bottom-0 left-0 h-px w-0 bg-primary group-hover:w-full transition-all duration-500"></span>
         </div>
       ))}
     </div>
 
-    {/* Development Panel */}
+    <!-- Development -->
     <div
+      role="tabpanel"
+      id="tools-panel-development"
+      aria-labelledby="tools-tab-development"
+      tabindex="0"
       data-tab-panel="development"
-      class="tab-panel absolute inset-0 grid grid-cols-2 rounded-3xl md:grid-cols-3 lg:grid-cols-5 border-l border-t border-white/10 w-full opacity-0 scale-[0.98] blur-xs pointer-events-none transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+      hidden
+      class="tab-panel grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4"
     >
-      {devTools.map((tool) => (
-        <div class="group flex flex-col items-center justify-center gap-6 p-10 first:rounded-l-2xl last:rounded-r-2xl border border-white/10 bg-neutral-900/30 hover:bg-primary transition-colors duration-300 cursor-default">
-          <div class="text-white/30 group-hover:text-black transition-colors duration-300">
-            <tool.Icon className="w-7 h-7 md:w-8 md:h-8" stroke={1.2} />
+      {devTools.map((tool, idx) => (
+        <div class="tool-card group relative overflow-hidden flex flex-col justify-between min-h-48 p-5 md:p-6 border border-white/8 bg-white/1.5 rounded-3xl transition-all duration-500 hover:border-primary/40 hover:bg-primary/[0.035]">
+          <div class="flex items-center pb-2 justify-between">
+            <span class="font-mono text-[9px] tracking-[0.2em] text-white/25 group-hover:text-primary transition-colors">
+              / 0{idx + 1}
+            </span>
+
+            <span class="font-mono text-[8px] uppercase tracking-widest text-white/20">
+              Development
+            </span>
           </div>
-          <span class="font-mono text-[12px] tracking-[0.15em] uppercase text-white group-hover:text-black transition-colors duration-300">
-            {tool.label}
-          </span>
+
+          <div>
+            <div class="w-11 h-11 rounded-2xl flex items-center justify-center mb-7 border border-white/10 text-white/60 group-hover:text-primary group-hover:border-primary/40 transition-all duration-300">
+              <tool.Icon className="w-5 h-5" stroke={1.4} />
+            </div>
+
+            <h3 class="font-bebas text-3xl md:text-4xl uppercase text-white group-hover:text-primary transition-colors">
+              {tool.label}
+            </h3>
+
+            <p class="mt-1 font-mono text-[9px] uppercase tracking-[0.12em] text-white/30">
+              {tool.role}
+            </p>
+          </div>
+
+          <span class="absolute bottom-0 left-0 h-px w-0 bg-primary group-hover:w-full transition-all duration-500"></span>
         </div>
       ))}
     </div>
+  </div>
 
+  <!-- Footer note -->
+  <div class="flex flex-wrap items-center justify-between gap-4 mt-7 pt-5 border-t border-white/[0.07]">
+    <p class="font-mono text-[9px] uppercase tracking-[0.18em] text-white/25">
+      Tools are just instruments. Ideas come first.
+    </p>
+
+    <span class="font-mono text-[9px] uppercase tracking-[0.18em] text-primary/70">
+      Always learning · Always creating
+    </span>
   </div>
 </section>
 
+<style>
+  #tools-tabs-section [hidden] {
+    display: none !important;
+  }
+
+  #tools-tabs-section .tab-panel:focus-visible {
+    outline: 1px solid var(--color-primary);
+    outline-offset: 5px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #tools-tabs-section *,
+    #tools-tabs-section *::before,
+    #tools-tabs-section *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+</style>
+
 <script>
-  function initTabsSystem() {
+  function initToolsTabs() {
     const container = document.getElementById("tools-tabs-section");
     if (!container) return;
 
-    const triggers = container.querySelectorAll("[data-tab-trigger]");
-    const panels = container.querySelectorAll("[data-tab-panel]");
+    const triggers = Array.from(
+      container.querySelectorAll<HTMLButtonElement>("[data-tab-trigger]"),
+    );
+
+    const panels = Array.from(
+      container.querySelectorAll<HTMLElement>("[data-tab-panel]"),
+    );
+
+    if (!triggers.length || !panels.length) return;
+
+    const setActiveTab = (targetTab: string, focus = false) => {
+      triggers.forEach((btn) => {
+        const isActive = btn.dataset.tabTrigger === targetTab;
+
+        btn.setAttribute("aria-selected", String(isActive));
+        btn.tabIndex = isActive ? 0 : -1;
+
+        btn.classList.toggle("bg-primary", isActive);
+        btn.classList.toggle("text-black", isActive);
+        btn.classList.toggle("text-white/40", !isActive);
+        btn.classList.toggle("hover:text-white", !isActive);
+      });
+
+      panels.forEach((panel) => {
+        const isActive = panel.dataset.tabPanel === targetTab;
+        panel.hidden = !isActive;
+      });
+
+      if (focus) {
+        triggers
+          .find((btn) => btn.dataset.tabTrigger === targetTab)
+          ?.focus();
+      }
+    };
 
     triggers.forEach((trigger) => {
+      if (trigger.dataset.bound === "true") return;
+
+      trigger.dataset.bound = "true";
+
       trigger.addEventListener("click", () => {
-        const targetTab = trigger.getAttribute("data-tab-trigger");
+        const tab = trigger.dataset.tabTrigger;
+        if (tab) setActiveTab(tab);
+      });
 
-        triggers.forEach((btn) => {
-          if (btn === trigger) {
-            btn.classList.add("bg-primary", "text-black");
-            btn.classList.remove("bg-transparent", "text-white/40", "hover:bg-white/5", "hover:text-white");
-          } else {
-            btn.classList.remove("bg-primary", "text-black");
-            btn.classList.add("bg-transparent", "text-white/40", "hover:bg-white/5", "hover:text-white");
-          }
-        });
+      trigger.addEventListener("keydown", (event) => {
+        const currentIndex = triggers.indexOf(trigger);
+        let nextIndex = currentIndex;
 
-        panels.forEach((panel) => {
-          if (panel.getAttribute("data-tab-panel") === targetTab) {
-            panel.classList.remove("opacity-0", "scale-[0.98]", "blur-xs", "pointer-events-none");
-            panel.classList.add("opacity-100", "scale-100", "blur-0", "pointer-events-auto");
-          } else {
-            panel.classList.remove("opacity-100", "scale-100", "blur-0", "pointer-events-auto");
-            panel.classList.add("opacity-0", "scale-[0.98]", "blur-xs", "pointer-events-none");
-          }
-        });
+        if (event.key === "ArrowRight") {
+          nextIndex = (currentIndex + 1) % triggers.length;
+        } else if (event.key === "ArrowLeft") {
+          nextIndex = (currentIndex - 1 + triggers.length) % triggers.length;
+        } else if (event.key === "Home") {
+          nextIndex = 0;
+        } else if (event.key === "End") {
+          nextIndex = triggers.length - 1;
+        } else {
+          return;
+        }
+
+        event.preventDefault();
+
+        const nextTab = triggers[nextIndex].dataset.tabTrigger;
+        if (nextTab) setActiveTab(nextTab, true);
       });
     });
+
+    const activeTab = triggers.find(
+      (trigger) => trigger.getAttribute("aria-selected") === "true",
+    )?.dataset.tabTrigger;
+
+    setActiveTab(activeTab || "design");
   }
 
-  // Handle initialization on basic load as well as view transition swap events
-  initTabsSystem();
-  document.addEventListener("astro:after-swap", initTabsSystem);
+  initToolsTabs();
+  document.addEventListener("astro:page-load", initToolsTabs);
 </script>

@@ -1,0 +1,31 @@
+---
+import CopyPriceButton from "./CopyPriceButton.astro";
+
+interface Props {
+  name: string;
+  price: string | number;
+  copyText: string;
+  unit?: string;
+}
+
+const { name, price, copyText, unit } = Astro.props;
+---
+
+<div class="flex flex-col gap-4 py-5 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between">
+  <div class="min-w-0">
+    <h4 class="font-semibold text-white transition-colors">{name}</h4>
+  </div>
+
+  <div class="flex shrink-0 items-center justify-between gap-4 sm:justify-end">
+    <div class="text-left sm:text-right">
+      <p class="text-lg font-semibold tabular-nums text-primary">
+        {price}
+        {unit && (
+          <span class="ml-1 text-xs font-normal text-neutral-400">{unit}</span>
+        )}
+      </p>
+    </div>
+
+    <CopyPriceButton value={copyText} />
+  </div>
+</div>

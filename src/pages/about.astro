@@ -11,234 +11,353 @@ import { getCollection } from "astro:content";
 const t = useTranslations(Astro.currentLocale);
 
 const designs = await getCollection("design");
-const webs = await getCollection("web")
+const webs = await getCollection("web");
+
+const totalProjects = designs.length + webs.length;
 
 const stats = [
-  { value: "5+", label: "Years of craft" },
-  { value: designs.length + webs.length + "+", label: "Brands built" },
-  { value: "3", label: "Countries served" },
-  { value: "∞", label: "Revisions tolerated" },
+  { value: "05+", label: "Years of experience", index: "01" },
+  { value: `${totalProjects}+`, label: "Creative projects", index: "02" },
+  { value: "03", label: "Countries reached", index: "03" },
+  { value: "∞", label: "Ideas to explore", index: "04" },
 ];
 ---
 
 <Layout
   title="About | Eyad Farah — Designs By Eyad"
-  description="Discover my Aswan-based graphic design studio, specializing in brand identity and social media design. Serving businesses across Egypt with creative solutions."
+  description="Discover Eyad Farah, an independent creative designer and developer from Aswan, Egypt. Specializing in brand identity, digital design and web experiences."
   canonical="/about"
 >
-  <main class="min-h-screen pb-32 overflow-x-hidden">
-    <!-- ══════════════════════════════════════════
-         HERO INTRO
-    ══════════════════════════════════════════ -->
-    <section class="relative max-w-7xl mx-auto px-6 pt-36 pb-24">
-      <!-- Giant background name — the signature element -->
-      <p
-        aria-hidden="true"
-        class="absolute top-24 left-4 text-[clamp(5rem,16vw,14rem)] font-black uppercase tracking-tighter leading-none text-white/3 pointer-events-none whitespace-nowrap select-none"
-      >
-        Eyad Farah
-      </p>
+  <main class="about-page overflow-hidden">
+    <!-- HERO -->
+    <section class="hero relative min-h-[90svh] flex items-center py-28 md:py-32">
+      <div class="absolute inset-0 pointer-events-none overflow-hidden">
+        <div class="absolute -top-40 right-[-10%] w-150 h-150 rounded-full bg-primary/[0.07] blur-[140px]"></div>
 
-      <div
-        class="relative grid grid-cols-1 lg:grid-cols-12 gap-0 lg:gap-8 items-end"
-      >
-        <!-- Photo column -->
-        <div
-          class="lg:col-span-4 relative flex justify-center lg:justify-start mb-12 lg:mb-0"
-        >
-          <!-- Yellow accent bar behind photo -->
-          <div
-            class="absolute left-0 bottom-0 w-1 h-3/4 bg-primary hidden lg:block"
-          >
+        <div class="absolute inset-0 opacity-[0.025] bg-[radial-gradient(#fff_1px,transparent_1px)] bg-size-[24px_24px]"></div>
+
+        <span class="absolute -bottom-30 -left-10 font-bebas text-[30vw] leading-none tracking-tighter text-white/2.5 select-none">
+          EYAD
+        </span>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 lg:px-10">
+        <!-- Hero metadata -->
+        <div class="flex items-center justify-between mb-12 md:mb-16 reveal">
+          <div class="flex items-center gap-3">
+            <span class="w-2 h-2 rounded-full bg-primary shadow-[0_0_12px_var(--color-primary)]"></span>
+            <span class="font-mono text-[9px] md:text-[10px] uppercase tracking-[0.25em] text-white/45">
+              Independent creative
+            </span>
           </div>
 
-          <div class="relative ml-0 lg:ml-6">
-            <!-- Glow -->
-            <div
-              class="absolute inset-0 bg-primary/15 blur-3xl rounded-full scale-75 translate-y-8"
-            >
+          <span class="font-mono text-[9px] md:text-[10px] uppercase tracking-widest text-white/25">
+            01 — 04 / Aswan, Egypt
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          <!-- Hero content -->
+          <div class="lg:col-span-7 order-2 lg:order-1">
+            <p class="font-mono text-[10px] md:text-xs uppercase tracking-[0.3em] text-primary mb-7 reveal">
+              Designer · Developer · Artist
+            </p>
+
+            <h1 class="font-bebas uppercase leading-[0.82] tracking-tight text-[clamp(5rem,12vw,10.5rem)] reveal">
+              <span class="block text-white">More than</span>
+              <span class="block text-transparent [-webkit-text-stroke:1.5px_var(--color-primary)]">
+                just design.
+              </span>
+            </h1>
+
+            <div class="grid grid-cols-1 md:grid-cols-[90px_1fr] gap-5 mt-10 md:mt-12 reveal">
+              <span class="hidden md:block font-mono text-[9px] uppercase tracking-widest text-white/25 pt-2">
+                The story
+              </span>
+
+              <div class="border-l border-primary/50 pl-5 md:pl-6 max-w-xl space-y-5">
+                <h2 class="text-lg md:text-2xl text-white font-medium leading-snug">
+                  I'm Eyad Farah — a designer, developer, and visual storyteller
+                  from Aswan, Egypt.
+                </h2>
+
+                <p class="text-sm md:text-base text-white/45 leading-[1.9]">
+                  {t("AboutPage.Paragraph1")}
+                </p>
+
+                <p class="text-sm md:text-base text-white/45 leading-[1.9]">
+                  {t("AboutPage.Paragraph2")}
+                </p>
+              </div>
             </div>
 
-            <Image
-              alt="Eyad Farah"
-              title="That's me in Alex but I'm in Aswan 🙂"
-              src="/me.png"
-              width={420}
-              height={520}
-              loading="eager"
-              class="relative z-10 w-70 md:w-85 lg:w-95 object-cover
-                     [clip-path:polygon(0_0,100%_0,100%_88%,88%_100%,0_100%)]
-                     grayscale hover:grayscale-0 transition-[filter] duration-700"
-            />
+            <div class="flex flex-wrap items-center gap-6 mt-9 md:mt-10 reveal">
+              <PrimaryBtn
+                link="/contact"
+                text="Let's Work Together"
+                variant="secondary"
+                target={false}
+              />
 
-            <!-- Location badge -->
-            <div
-              class="absolute -bottom-4 -right-4 z-20 flex items-center gap-2 bg-primary text-black px-4 py-2 rounded-full"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="12"
-                height="12"
-                viewBox="0 0 24 24"
-                fill="currentColor"
+              <a
+                href="/portfolio"
+                class="group inline-flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.2em] text-white/50 hover:text-primary transition-colors"
               >
-                <path
-                  d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
-                ></path>
-              </svg>
-              <span class="text-[10px] font-black uppercase tracking-wider"
-                >Aswan, EG</span
-              >
+                Explore my work
+                <span class="transition-transform group-hover:translate-x-1">
+                  ↗
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Portrait -->
+          <div class="lg:col-span-5 order-1 lg:order-2 reveal">
+            <div class="relative max-w-sm md:max-w-md mx-auto lg:ml-auto">
+              <div class="absolute top-4 -right-4 md:top-5 md:-right-5 w-full h-full border border-primary/40"></div>
+
+              <div class="relative aspect-4/5 overflow-hidden bg-neutral-900">
+                <Image
+                  src="/me.png"
+                  alt="Eyad Farah — Creative Designer"
+                  width={700}
+                  height={875}
+                  loading="eager"
+                  class="w-full h-full object-cover object-center grayscale hover:grayscale-0 transition-all duration-700 hover:scale-[1.025]"
+                />
+
+                <div class="absolute inset-0 bg-linear-to-t from-black/80 via-transparent to-black/10 pointer-events-none"></div>
+
+                <div class="absolute top-5 left-5 font-mono text-[9px] tracking-[0.25em] text-white/60">
+                  EF — 001
+                </div>
+
+                <div class="absolute bottom-6 left-6 right-6">
+                  <p class="font-mono text-[9px] uppercase tracking-[0.25em] text-primary mb-2">
+                    The person behind the pixels
+                  </p>
+
+                  <p class="font-bebas uppercase text-5xl md:text-6xl text-white leading-none">
+                    Eyad Farah.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Location label -->
+              <div class="absolute -bottom-6 -left-3 md:-left-5 bg-primary text-black px-4 md:px-5 py-3 md:py-4 flex items-center gap-3 shadow-xl">
+                <span class="text-xl">⌖</span>
+                <div>
+                  <p class="font-mono text-[8px] uppercase tracking-widest opacity-60">
+                    Based in
+                  </p>
+                  <p class="text-xs font-black uppercase tracking-wider">
+                    Aswan, Egypt
+                  </p>
+                </div>
+              </div>
+
+              <div class="absolute -right-10 top-1/2 -translate-y-1/2 hidden xl:block">
+                <span class="font-mono text-[9px] uppercase tracking-[0.35em] text-white/25 [writing-mode:vertical-rl]">
+                  DESIGN · DEVELOPMENT · ART
+                </span>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Bio column -->
-        <div class="lg:col-span-8 flex flex-col gap-10 lg:pb-6">
-          <div class="flex flex-col gap-3">
-            <span
-              class="text-primary font-mono tracking-[0.3em] text-xs uppercase"
-            >
-              Creative Director & Brand Designer
-            </span>
-
-            <h1
-              class="heading-1 text-white"
-            >
-              {t("AboutPage.title")}
-            </h1>
-          </div>
-
-          <div
-            class="space-y-5 text-neutral-400 text-lg leading-relaxed max-w-prose border-l border-white/10 pl-6"
-          >
-            <p>{t("AboutPage.Paragraph1")}</p>
-            <p>{t("AboutPage.Paragraph2")}</p>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-6">
-            <PrimaryBtn link="/contact" text="Let's Work Together" />
-            <a
-              href="/portfolio"
-              class="text-sm font-black uppercase tracking-[0.2em] text-white/40 hover:text-primary transition-colors duration-300"
-            >
-              View Work →
-            </a>
-          </div>
+        <!-- Scroll indicator -->
+        <div class="hidden md:flex items-center gap-4 mt-20 lg:mt-24 reveal">
+          <div class="w-12 h-px bg-primary/60"></div>
+          <span class="font-mono text-[9px] uppercase tracking-[0.25em] text-white/30">
+            Scroll to discover
+          </span>
         </div>
       </div>
     </section>
 
-    <!-- ══════════════════════════════════════════
-         STATS STRIP
-    ══════════════════════════════════════════ -->
-    <div class="border-y border-white/5 bg-neutral-900/30">
-      <div class="max-w-7xl mx-auto px-6">
-        <dl class="grid grid-cols-2 md:grid-cols-4">
-          {
-            stats.map((s, i) => (
-              <div
-                class:list={[
-                  "flex flex-col gap-1 py-10 px-6",
-                  i !== stats.length - 1 && "border-r border-white/5",
-                ]}
-              >
-                <dt class="text-[10px] font-bold uppercase tracking-[0.25em] text-white/30">
-                  {s.label}
-                </dt>
-                <dd class="text-4xl md:text-5xl font-black text-primary leading-none">
-                  {s.value}
-                </dd>
-              </div>
-            ))
-          }
+    <!-- STATS -->
+    <section class="relative border-y border-white/[0.07] bg-neutral-900/30">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-12 md:py-16">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-8 mb-8 md:mb-10 reveal">
+          <div>
+            <p class="font-mono text-[9px] uppercase tracking-[0.3em] text-primary mb-3">
+              A few numbers
+            </p>
+
+            <h2 class="font-bebas uppercase text-4xl md:text-5xl text-white">
+              The journey so far<span class="text-primary">.</span>
+            </h2>
+          </div>
+
+          <p class="text-xs text-white/35 max-w-xs leading-relaxed">
+            Every project is another opportunity to explore, create and make
+            something meaningful.
+          </p>
+        </div>
+
+        <dl class="grid grid-cols-2 lg:grid-cols-4 border-t border-white/8">
+          {stats.map((stat) => (
+            <div class="group relative py-7 md:py-9 px-4 md:px-7 border-b lg:border-b-0 border-white/[0.07] odd:border-r lg:border-r">
+              <span class="font-mono text-[9px] tracking-widest text-white/25">
+                / {stat.index}
+              </span>
+
+              <dd class="font-bebas text-primary text-5xl md:text-7xl mt-5 leading-none transition-transform duration-300 group-hover:-translate-y-1">
+                {stat.value}
+              </dd>
+
+              <dt class="font-mono text-[9px] md:text-[10px] uppercase tracking-[0.18em] text-white/40 mt-4">
+                {stat.label}
+              </dt>
+            </div>
+          ))}
         </dl>
       </div>
-    </div>
-
-    <!-- ══════════════════════════════════════════
-         PHILOSOPHY — MISSION / VISION
-    ══════════════════════════════════════════ -->
-    <section class="max-w-7xl mx-auto px-6 py-28">
-      <header
-        class="flex items-end justify-between mb-16 pb-6 border-b border-white/5"
-      >
-        <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tighter">
-          How I Work
-        </h2>
-        <span
-          class="text-xs font-black uppercase tracking-[0.3em] text-white/20 hidden md:block"
-        >
-          Philosophy
-        </span>
-      </header>
-      <MissionVision />
     </section>
 
-    <!-- ══════════════════════════════════════════
-         SKILLS & TOOLS
-    ══════════════════════════════════════════ -->
-    <section
-      class="border-t border-white/5 bg-neutral-900/20 max-w-7xl mx-auto px-6 py-28"
-    >
-      <ToolsTabs />
+    <!-- PHILOSOPHY -->
+    <section class="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-24 md:py-36 lg:py-40">
+      <div class="absolute top-20 right-0 w-72 h-72 bg-primary/5 blur-[100px] rounded-full pointer-events-none"></div>
+
+      <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+        <div class="lg:col-span-3 reveal">
+          <p class="font-mono text-[10px] uppercase tracking-[0.3em] text-primary">
+            02 / Philosophy
+          </p>
+
+          <p class="font-bebas text-5xl md:text-6xl uppercase text-white/10 mt-5 leading-[0.85]">
+            What
+            <br />
+            drives
+            <br />
+            me.
+          </p>
+        </div>
+
+        <div class="lg:col-span-9 reveal">
+          <h2 class="font-bebas uppercase text-5xl md:text-7xl lg:text-8xl leading-[0.88] tracking-tight">
+            <span class="block text-white">Good design</span>
+            <span class="block text-white/25">isn't just</span>
+            <span class="block text-transparent [-webkit-text-stroke:1.5px_var(--color-primary)]">
+              how it looks.
+            </span>
+          </h2>
+
+          <div class="mt-9 md:mt-12 flex flex-col md:flex-row gap-8 md:items-end justify-between">
+            <p class="max-w-lg text-sm md:text-base leading-[1.9] text-white/45">
+              It's how it communicates, how it makes people feel, and how it
+              helps a brand become memorable. That's the thinking behind every
+              project I take on.
+            </p>
+
+            <span class="font-mono text-[9px] uppercase tracking-[0.2em] text-white/25 whitespace-nowrap">
+              Design with intention — always.
+            </span>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- ══════════════════════════════════════════
-         TESTIMONIALS
-    ══════════════════════════════════════════ -->
-    <section class="max-w-7xl mx-auto px-6 py-28">
-      <header
-        class="flex items-end justify-between mb-16 pb-6 border-b border-white/5"
-      >
-        <h2
-          class="text-4xl md:text-5xl lg:text-6xl font-black uppercase tracking-tighter"
-        >
-          {t("H2.MyClients")}
-        </h2>
-        <span
-          class="text-xs font-black uppercase tracking-[0.3em] text-white/20 hidden md:block"
-        >
-          Voices
-        </span>
-      </header>
-      <TestimonialSlider />
+    <!-- MISSION & VISION -->
+    <!-- The component already has its own heading -->
+    <section class="component-section max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pb-24 md:pb-36">
+      <div class="reveal">
+        <MissionVision />
+      </div>
+    </section>
+
+    <!-- SKILLS & TOOLS -->
+    <!-- The component already has its own heading -->
+    <section class="component-section border-y border-white/[0.07] py-20 md:py-28">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 reveal">
+        <ToolsTabs />
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <!-- The component already has its own heading -->
+    <section class="component-section max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-24 md:py-36">
+      <div class="reveal">
+        <TestimonialSlider />
+      </div>
     </section>
   </main>
 </Layout>
 
 <style>
-  /* Smooth clip-path transition on hover */
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal-on-scroll {
-      opacity: 0;
-      transform: translateY(24px);
-      transition:
-        opacity 0.6s ease,
-        transform 0.6s ease;
-    }
-    .reveal-on-scroll.visible {
+  .about-page {
+    background: #080808;
+  }
+
+  /*
+   * Progressive reveal:
+   * Content remains visible if JavaScript is unavailable.
+   */
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity 700ms ease,
+      transform 700ms cubic-bezier(0.2, 0.65, 0.3, 1);
+  }
+
+  .js .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js .reveal,
+    .js .reveal.visible {
       opacity: 1;
       transform: none;
+      transition: none;
     }
   }
 </style>
 
 <script>
-  // Scroll reveal for sections
-  const targets = document.querySelectorAll("section, .reveal-on-scroll");
-  const io = new IntersectionObserver(
-    (entries) =>
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add("visible");
-          io.unobserve(e.target);
-        }
-      }),
-    { threshold: 0.1 },
-  );
-  targets.forEach((el) => {
-    el.classList.add("reveal-on-scroll");
-    io.observe(el);
+  document.documentElement.classList.add("js");
+
+  let aboutRevealObserver: IntersectionObserver | undefined;
+
+  function initAboutReveal() {
+    aboutRevealObserver?.disconnect();
+
+    const targets = document.querySelectorAll(".reveal");
+
+    if (!("IntersectionObserver" in window)) {
+      targets.forEach((target) => target.classList.add("visible"));
+      return;
+    }
+
+    aboutRevealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            aboutRevealObserver?.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -40px 0px",
+      },
+    );
+
+    targets.forEach((target) => {
+      if (!target.classList.contains("visible")) {
+        aboutRevealObserver?.observe(target);
+      }
+    });
+  }
+
+  document.addEventListener("astro:before-swap", () => {
+    aboutRevealObserver?.disconnect();
   });
+
+  document.addEventListener("astro:page-load", initAboutReveal);
+
+  initAboutReveal();
 </script>

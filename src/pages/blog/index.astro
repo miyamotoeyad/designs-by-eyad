@@ -6,6 +6,7 @@ import type { NotionBaseProperties } from "@/types/notionType";
 import { useTranslations } from "@/utils/i18n";
 
 const t = useTranslations(Astro.currentLocale);
+
 const posts = await fetchPosts();
 
 const postsList: NotionBaseProperties[] = Array.isArray(posts)
@@ -13,52 +14,163 @@ const postsList: NotionBaseProperties[] = Array.isArray(posts)
   : ((posts as any)?.results ?? []);
 
 const orderedPosts = [...postsList].reverse();
+
+const featuredPost = orderedPosts[0];
+const remainingPosts = orderedPosts.slice(1);
 ---
 
 <Layout
   title="Blog | Design Insights & Creative Tips"
   description="Expert tips, creative insights, and design trends."
 >
-  <main class="relative min-h-screen pt-32 pb-20">
-    {/* ── Hero Section ──────────────────────────── */}
-    <section class="max-w-7xl mx-auto px-6 mb-20">
-      <div class="flex flex-col gap-6">
-        <span
-          class="font-mono text-[10px] tracking-[0.4em] uppercase text-primary"
-        >
+  <main class="relative min-h-screen overflow-x-clip bg-dark text-white">
+    <!-- HERO -->
+    <section class="mx-auto max-w-7xl px-5 pb-20 pt-32 sm:px-8 sm:pb-28 sm:pt-40 lg:px-10">
+      <div class="flex items-center gap-3">
+        <span class="size-2 rounded-full bg-primary"></span>
+
+        <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-primary">
           002 — Editorial Journal
         </span>
-        <h1
-          class="heading-1 text-white"
-        >
-          {t("BlogPage.title")}
+
+        <span class="h-px w-10 bg-primary/40"></span>
+        <span class="font-mono text-[10px] text-white/25">
+          Ideas & Perspectives
+        </span>
+      </div>
+
+      <div class="mt-12 grid gap-10 lg:grid-cols-[1fr_0.55fr] lg:items-end">
+        <h1 class="font-bebas text-[clamp(5rem,12vw,11rem)] uppercase leading-[0.76] tracking-tight">
+          <span class="block text-white">{t("BlogPage.title")}</span>
+          <span class="blog-outline block">Journal.</span>
         </h1>
-        <div class="h-px w-24 bg-white/20 my-4"></div>
-        <p
-          class="text-white/40 text-[16px] max-w-lg leading-relaxed uppercase tracking-wide"
-        >
-          Thoughts on design, branding, and the creative process in the digital
-          age.
-        </p>
+
+        <div class="max-w-sm lg:justify-self-end lg:pb-2">
+          <p class="text-sm leading-8 text-white/45 sm:text-base">
+            Thoughts on design, branding, creativity, and the ideas shaping
+            digital experiences.
+          </p>
+
+          <div class="mt-8 flex items-center gap-4">
+            <span class="font-mono text-[10px] uppercase tracking-widest text-white/25">
+              Explore the articles
+            </span>
+
+            <span class="grid size-9 place-items-center rounded-full border border-white/10 text-primary">
+              ↓
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-16 flex items-center gap-5 border-t border-white/10 pt-6">
+        <span class="font-mono text-[10px] uppercase tracking-widest text-white/30">
+          The Creative Perspective
+        </span>
+
+        <span class="h-px flex-1 bg-white/10"></span>
+
+        <span class="font-mono text-[10px] uppercase tracking-widest text-white/30">
+          {orderedPosts.length} Articles
+        </span>
       </div>
     </section>
 
-    {/* ── Bento Blog Grid ──────────────────────────── */}
-    <section class="max-w-7xl mx-auto px-6">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {
-          orderedPosts.map((post: any, index: number) => (
-            <div
-              class={`
-            ${index === 0 ? "md:col-span-2 lg:col-span-2" : "col-span-1"}
-            rounded-4xl border border-white/5 bg-neutral-900/30 overflow-hidden
-          `}
-            >
-              <BlogSqr post={post} isFeatured={index === 0} index={index} />
+    <!-- FEATURED ARTICLE -->
+    {featuredPost && (
+      <section class="mx-auto max-w-7xl px-5 pb-24 sm:px-8 lg:px-10">
+        <div class="mb-8 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="size-2 rounded-full bg-primary"></span>
+            <h2 class="font-mono text-[10px] uppercase tracking-[0.2em] text-white/60">
+              Featured Story
+            </h2>
+          </div>
+
+          <span class="font-mono text-[10px] text-white/25">
+            01 / {String(orderedPosts.length).padStart(2, "0")}
+          </span>
+        </div>
+
+        <article class="group overflow-hidden rounded-3xl border border-white/10 bg-neutral-900/50 transition-colors duration-300 hover:border-primary/30 sm:rounded-4xl">
+          <BlogSqr post={featuredPost} isFeatured={true} index={0} />
+        </article>
+      </section>
+    )}
+
+    <!-- ARTICLE COLLECTION -->
+    {remainingPosts.length > 0 && (
+      <section class="border-t border-white/[0.07] bg-neutral-900/20">
+        <div class="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-28 lg:px-10">
+          <div class="mb-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+            <div>
+              <div class="mb-5 flex items-center gap-3">
+                <span class="size-2 rounded-full bg-primary"></span>
+                <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
+                  More to Explore
+                </span>
+              </div>
+
+              <h2 class="font-bebas text-6xl uppercase leading-[0.85] sm:text-8xl">
+                Latest <span class="text-primary">Stories.</span>
+              </h2>
             </div>
-          ))
-        }
-      </div>
-    </section>
+
+            <p class="max-w-xs text-sm leading-7 text-white/40 sm:text-right">
+              Ideas, inspiration, and practical insights from the world of
+              design and technology.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {remainingPosts.map((post: any, index: number) => (
+              <article class="group min-w-0 overflow-hidden rounded-3xl border border-white/10 bg-neutral-900/50 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30">
+                <BlogSqr post={post} isFeatured={false} index={index + 1} />
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- EMPTY STATE -->
+    {orderedPosts.length === 0 && (
+      <section class="mx-auto max-w-7xl px-5 pb-28 sm:px-8 lg:px-10">
+        <div class="rounded-3xl border border-white/10 bg-neutral-900/50 px-6 py-20 text-center sm:py-28">
+          <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-primary">
+            Coming Soon
+          </span>
+
+          <h2 class="mt-5 font-bebas text-5xl uppercase sm:text-7xl">
+            Something is <span class="text-primary">in the works.</span>
+          </h2>
+
+          <p class="mx-auto mt-5 max-w-md text-sm leading-7 text-white/40">
+            New articles and creative insights are on their way. Check back
+            soon.
+          </p>
+        </div>
+      </section>
+    )}
   </main>
 </Layout>
+
+<style>
+  .blog-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--color-primary, #e5fe00);
+    transition: color 250ms ease;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .blog-outline:hover {
+      color: var(--color-primary, #e5fe00);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .blog-outline {
+      transition: none;
+    }
+  }
+</style>

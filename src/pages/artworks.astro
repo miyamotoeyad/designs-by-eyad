@@ -1,143 +1,185 @@
+
 ---
 import { fetchArtworks } from "@/lib/Data/notionArtworksData";
 import ArtworkPrice from "@/components/Pricing/ArtworkPrice.astro";
-
 import Layout from "@/layouts/Layout.astro";
-import { useTranslations } from "@/utils/i18n";
 import { Image } from "astro:assets";
 
-const t = useTranslations(Astro.currentLocale);
-
 const artworks = await fetchArtworks();
-// Ensure we are working with an array of pages
 const artworksList = Array.isArray(artworks) ? artworks : [];
 
+const getArtworkData = (artwork: any) => {
+  const properties = artwork.properties;
+
+  const name =
+    properties?.Name?.title?.[0]?.plain_text?.trim() || "Untitled";
+
+  const imageFile = properties?.Image?.files?.[0];
+
+  const imageUrl =
+    imageFile?.external?.url || imageFile?.file?.url;
+
+  return { name, imageUrl };
+};
+
+const visibleArtworks = artworksList
+  .map((artwork: any) => ({
+    artwork,
+    ...getArtworkData(artwork),
+  }))
+  .filter((artwork) => artwork.imageUrl)
+  .slice(0, 6);
+
 const artworkSchema = JSON.stringify(
-  artworksList
-    .map((artwork: any, i: number) => {
-      const name = artwork.properties.Name.title[0]?.plain_text || "Untitled";
-      const imageUrl =
-        artwork.properties.Image.files[0].external?.url ||
-        artwork.properties.Image.files[0].file?.url;
-      if (!imageUrl) return null;
-      return {
-        "@context": "https://schema.org/",
-        "@type": "VisualArtwork",
-        name: name,
-        image: imageUrl,
-        creator: {
-          "@type": "Person",
-          name: "Eyad Farah",
-        },
-        publisher: {
-          "@type": "Organization",
-          name: "Designs By Eyad",
-        },
-      };
-    })
-    .filter(Boolean),
+  visibleArtworks.map(({ name, imageUrl }) => ({
+    "@context": "https://schema.org",
+    "@type": "VisualArtwork",
+    name,
+    image: imageUrl,
+    creator: {
+      "@type": "Person",
+      name: "Eyad Farah",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "Designs By Eyad",
+    },
+  })),
 );
 ---
 
 <Layout
   title="Artworks | Exclusive Collage Collection — Designs By Eyad"
-  description="Explore a captivating collection of unique artwork collages blending creativity and storytelling. Discover handmade designs crafted with intricate details by Eyad Farah."
+  description="Explore a curated collection of original artwork collages by Eyad Farah, blending creativity, emotion, Egyptian visual culture, and storytelling."
 >
-  <main class="relative min-h-screen mt-20 overflow-x-hidden">
-    {/* Ambient Top Glow */}
+  <main
+    id="top"
+    class="relative min-h-screen mt-20 overflow-hidden"
+  >
+    <!-- Ambient background -->
     <div
-      class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-100 bg-primary/5 rounded-full blur-[120px] pointer-events-none -z-10"
-    >
-    </div>
+      aria-hidden="true"
+      class="pointer-events-none absolute -top-40 left-1/2 -z-10 h-120 w-full max-w-5xl -translate-x-1/2 rounded-full bg-primary/[0.06] blur-[140px]"
+    ></div>
 
-    <section class="max-w-7xl mx-auto lg:px-0 px-6 py-16 md:py-24">
-      {/* Editorial Header */}
-      <div
-        class="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8 border-b border-white/10 pb-12"
+    <section class="mx-auto max-w-7xl px-5 py-20 sm:px-8 md:py-28 lg:px-10">
+
+      <!-- Header -->
+      <header
+        class="mb-14 flex flex-col justify-between gap-8 border-b border-white/10 pb-10 md:mb-20 md:flex-row md:items-end md:pb-14"
       >
-        <div class="flex flex-col gap-4">
-          <span
-            class="font-mono text-[11px] tracking-[0.25em] uppercase text-white/30 font-semibold"
-          >
-            001 — Exclusive Collection
-          </span>
+        <div class="flex flex-col gap-5">
+          <div class="flex items-center gap-3">
+            <span class="h-px w-8 bg-primary"></span>
+            <span
+              class="font-mono text-[10px] font-medium uppercase tracking-[0.25em] text-primary"
+            >
+              001 — Exclusive Collection
+            </span>
+          </div>
+
           <h1
-            class="heading-1 text-white drop-shadow-sm"
+            class="font-bebas text-[clamp(5rem,12vw,10rem)] uppercase leading-[0.8] tracking-tight text-white"
           >
-            Artworks
+            Art<span
+              class="text-transparent [-webkit-text-stroke:1.5px_var(--color-primary)]"
+              >works.</span
+            >
           </h1>
         </div>
-        <p
-          class="text-white/40 text-[15px] max-w-sm leading-relaxed mb-2 md:text-right"
-        >
-          A curated selection of intricate collages blending creativity,
-          emotion, and visual storytelling.
-        </p>
-      </div>
 
-      {/* Modern Gallery Grid */}
-      <div
-        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10"
-      >
-        {
-          artworksList.slice(0, 6).map((artwork: any, i: number) => {
-            const name =
-              artwork.properties?.Name?.title?.[0]?.plain_text || "Untitled";
-            const imageUrl =
-              artwork.properties?.Image?.files?.[0]?.external?.url ||
-              artwork.properties?.Image?.files?.[0]?.file?.url;
+        <div class="max-w-sm md:pb-2">
+          <p class="text-sm leading-7 text-white/45 md:text-right">
+            A collection of visual experiments, intricate collages, and
+            creative explorations built around emotion and storytelling.
+          </p>
 
-            if (!imageUrl) return null;
+          <div
+            class="mt-5 flex items-center gap-3 md:justify-end"
+          >
+            <span class="font-mono text-xs text-white/30">
+              {String(visibleArtworks.length).padStart(2, "0")} SELECTED WORKS
+            </span>
+            <span class="h-px w-8 bg-white/15"></span>
+          </div>
+        </div>
+      </header>
 
-            return (
-              <div class="group relative flex flex-col rounded-[2.5rem] border border-white/5 bg-neutral-900/30 overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:border-white/15 will-change-transform">
-                {/* Aspect Ratio Container prevents layout shift */}
-                <div class="relative w-full aspect-4/5 overflow-hidden bg-neutral-950">
+      <!-- Gallery -->
+      {
+        visibleArtworks.length > 0 ? (
+          <div class="grid grid-cols-1 gap-x-7 gap-y-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-16">
+            {visibleArtworks.map(({ name, imageUrl }, i) => (
+              <article class="group relative min-w-0">
+                <div class="relative aspect-[4/5] overflow-hidden bg-neutral-900">
                   <Image
-                    class="w-full h-full object-cover grayscale opacity-80 transition-all duration-700 ease-out group-hover:scale-105 group-hover:grayscale-0 group-hover:opacity-100"
-                    alt={name}
                     src={imageUrl}
+                    alt={name}
                     width={600}
                     height={750}
+                    class="h-full w-full object-cover grayscale-[35%] transition duration-700 ease-out group-hover:scale-[1.04] group-hover:grayscale-0"
                     loading={i < 3 ? "eager" : "lazy"}
-                    fetchpriority={i < 3 ? "high" : "low"}
-                    quality={80}
+                    quality={85}
                   />
 
-                  <div class="absolute inset-0 bg-linear-to-t from-black/80 via-black/10 to-transparent opacity-80" />
+                  <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/10 opacity-70 transition-opacity duration-500 group-hover:opacity-90"></div>
 
-                  <div class="absolute top-6 left-6 px-4 py-1.5 bg-black/40 backdrop-blur-md rounded-full border border-white/10 text-white font-mono text-[10px] tracking-widest pointer-events-none">
+                  <!-- Artwork number -->
+                  <span class="absolute left-5 top-5 font-mono text-[10px] tracking-[0.2em] text-white/70">
                     NO. {String(i + 1).padStart(2, "0")}
-                  </div>
-                </div>
+                  </span>
 
-                <div class="absolute bottom-0 left-0 w-full p-8 flex justify-between items-end gap-4 pointer-events-none">
-                  <h3 class="font-bebas text-3xl md:text-4xl uppercase text-white tracking-wide group-hover:text-primary transition-colors duration-300 drop-shadow-md">
-                    {name}
-                  </h3>
-                  <div class="w-10 h-10 shrink-0 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20 group-hover:bg-primary group-hover:text-black group-hover:border-primary transition-all duration-300">
+                  <!-- Hover indicator -->
+                  <div class="absolute bottom-5 right-5 flex h-10 w-10 items-center justify-center border border-white/30 bg-black/30 text-white backdrop-blur-sm transition-all duration-300 group-hover:border-primary group-hover:bg-primary group-hover:text-black">
                     <svg
-                      width="14"
-                      height="14"
+                      width="15"
+                      height="15"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
-                      stroke-width="2"
+                      stroke-width="1.7"
                       stroke-linecap="round"
                       stroke-linejoin="round"
+                      aria-hidden="true"
                     >
                       <path d="M5 12h14M12 5l7 7-7 7" />
                     </svg>
                   </div>
                 </div>
-              </div>
-            );
-          })
-        }
-      </div>
+
+                <!-- Artwork details -->
+                <div class="flex items-start justify-between gap-4 border-b border-white/10 py-5 transition-colors duration-300 group-hover:border-primary/50">
+                  <div class="min-w-0">
+                    <span class="mb-2 block font-mono text-[9px] uppercase tracking-[0.2em] text-white/30">
+                      Selected artwork
+                    </span>
+
+                    <h2 class="font-bebas text-2xl uppercase tracking-wide text-white transition-colors duration-300 group-hover:text-primary md:text-3xl">
+                      {name}
+                    </h2>
+                  </div>
+
+                  <span class="pt-5 font-mono text-[10px] text-white/25">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div class="border border-white/10 py-24 text-center">
+            <p class="font-bebas text-3xl uppercase text-white/60">
+              No artworks available
+            </p>
+            <p class="mt-3 text-sm text-white/30">
+              Check back soon for new creative work.
+            </p>
+          </div>
+        )
+      }
     </section>
 
-    {/* The Redesigned Pricing Component fits perfectly here */}
+    <!-- Pricing -->
     <ArtworkPrice />
   </main>
 
