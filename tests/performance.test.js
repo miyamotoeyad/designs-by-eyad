@@ -68,3 +68,15 @@ test("below-the-fold homepage previews load lazily", () => {
     previews.every((tag) => getAttribute(tag, "loading") === "lazy"),
   );
 });
+
+test("critical homepage fonts are preloaded", () => {
+  for (const font of ["/Fonts/Regular.woff2", "/Fonts/Bold.woff2"]) {
+    assert.match(
+      homepage,
+      new RegExp(
+        `<link\\b(?=[^>]*\\brel="preload")(?=[^>]*\\bhref="${font.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}")(?=[^>]*\\bas="font")`,
+      ),
+      `Expected a preload for ${font}.`,
+    );
+  }
+});
